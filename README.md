@@ -11,7 +11,9 @@
     pip install -r requirements.txt
     streamlit run app.py
 
-打开终端显示的地址（通常是 http://localhost:8501）。无 token 时使用固定种子的模拟样例；其绩效和 PDF 仅为流程演示，不是 A 股实证结果。
+打开终端显示的地址（通常是 http://localhost:8501）。本提交版内置 `data/seed/` 的 Tushare 真实只读快照，无 token 也可离线复现；若移除快照且未同步数据，才回退到固定种子的模拟样例，模拟绩效不能当作 A 股实证结果。
+
+最终作业交付、架构职责、数据字典及离线验包步骤分别见 [SUBMISSION.md](SUBMISSION.md) 与 [DATA_DICTIONARY.md](DATA_DICTIONARY.md)。构建离线 ZIP：`python scripts/build_submission.py`。
 
 面向首次使用者的逐步说明见 [USER_GUIDE.md](USER_GUIDE.md)，工作台内也新增了“操作指南”页。
 
@@ -36,6 +38,6 @@
 
 ## 复现与文件
 
-运行 python run.py study 后生成 output/research_report.pdf、summary.json、nav.csv、trades.csv、positions.csv、ic.csv 和 groups.csv。配置、质量统计、报告和账本均来自同一运行。获取真实数据后重新运行 study 以替换模拟报告。PDF 在 Windows 优先使用 SimHei；其他平台需安装中文字体并修改 quantlab/report.py 的字体路径。
+运行 python run.py study 后生成 output/research_report.pdf、summary.json、nav.csv、trades.csv、positions.csv、ic.csv 和 groups.csv。配置、质量统计、报告和账本均来自同一运行。更新真实数据后重新运行 study 以替换旧报告。PDF 在 Windows 优先使用 SimHei；其他平台需安装 Noto CJK 中文字体（`packages.txt` 给出云端依赖）。
 
 运行 python -m unittest discover -s tests -v 检查拆分复权、未来信息隔离、次日开盘执行及费用账本。

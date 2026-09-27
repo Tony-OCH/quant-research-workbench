@@ -27,6 +27,8 @@ def create_report(path: Path, result: dict, ledger, other, ic, groups, trades) -
     m, comp, diagnostic = result["metrics"], result["comparison"], result["diagnostics"]
     sample = meta["sample"]
     label = "模拟样例 · 非实证结论" if sample else "Tushare 真实快照 · 描述性研究"
+    better = "当前周期" if m["total_return"] > comp["total_return"] else "对照周期"
+    cost_gap = m["total_cost"] - comp["total_cost"]
 
     def page(title, number, subtitle=""):
         fig = plt.figure(figsize=(8.27, 11.69), facecolor="white")
@@ -53,6 +55,7 @@ def create_report(path: Path, result: dict, ledger, other, ic, groups, trades) -
         lines(fig, ["同一因子、资产池、价格与成本；只改变 5/20 日调仓周期。",
                     "收盘生成信号，下一交易日开盘执行；收盘估值，记录现金和持仓。",
                     "对照同时给出等权基准。仅比较描述性差异，不作显著性宣称。",
+                    "数据流：Tushare/固定快照 → 清洗复权 → 因子/诊断 → 回测 → 图表/账本。",
                     "若为模拟数据，本报告只验证方法和系统流程，不可用于市场结论。"], start=.38)
         pdf.savefig(fig); plt.close(fig)
 
@@ -65,7 +68,7 @@ def create_report(path: Path, result: dict, ledger, other, ic, groups, trades) -
                     f"快照参考日：{meta.get('reference_date')}；不跨参考日拼接价格。",
                     "停牌/缺报价：不填零；持仓沿用上次估值且当天不可交易。"], start=.78)
         fig.text(.09, .37, "样本边界", fontsize=16, color=GREEN, fontproperties=FONT)
-        lines(fig, ["股票池为事先指定的 20 只代码，不能代表全市场。",
+        lines(fig, ["固定手工股票池为 20 只代码，不能代表全市场。",
                     "不含历史成分变化、ST 与退市处置、涨跌停成交可行性过滤。",
                     "用当前仍上市股票回溯历史可能产生幸存者偏差。"], start=.32)
         pdf.savefig(fig); plt.close(fig)
@@ -136,16 +139,19 @@ def create_report(path: Path, result: dict, ledger, other, ic, groups, trades) -
                     f"日均换手                     {m['avg_daily_turnover']:>8.2%}                 {comp['avg_daily_turnover']:>8.2%}",
                     f"累计费用                     {m['total_cost']:>8,.0f}                 {comp['total_cost']:>8,.0f}"], start=.78, step=.058)
         fig.text(.09, .38, "结论边界", fontsize=16, color=GREEN, fontproperties=FONT)
-        lines(fig, ["观察到的差异同时受持仓路径、行情与费用影响，不能归因于单个因素。",
-                    "本对照只改变调仓周期；未做网格优化，也未进行样本外检验。",
-                    "不因某一组结果更高就断言规律成立；多重搜索会放大偶然性。"], start=.32)
+        lines(fig, [f"本样本中{better}区间收益较高；当前与对照累计费用差 {cost_gap:,.0f} 元。",
+                    "差异受持仓路径、行情与费用共同影响，不能全归因于费用。",
+                    "平均 IC 接近零，截面排序证据弱；结果不能证明因子有稳定预测力。",
+                    "仅改变调仓周期；未做样本外检验，亦未检验统计显著性。"], start=.32, step=.045, size=10)
         pdf.savefig(fig); plt.close(fig)
 
         fig = page("07  复现、局限与下一步", 8, "代码、快照、配置、质量报告和逐日账本构成复现链")
-        lines(fig, ["1. pip install -r requirements.txt", "2. 设置 TUSHARE_TOKEN；python run.py sync --start ... --end ...",
-                    "3. python run.py study --factor momentum20 --rebalance 5",
-                    "4. 检查 output/summary.json、nav.csv、trades.csv 和本报告。",
+        lines(fig, ["1. pip install -r requirements.txt",
+                    "2. 离线快照已含在 data/seed/，无需 token；python run.py study",
+                    "3. 检查 output/summary.json、nav.csv、trades.csv 和本报告。",
+                    "4. 要更新数据时配置私密 TUSHARE_TOKEN，再运行 python run.py sync。",
                     f"数据版本：{meta['data_version']}；下载时间：{meta.get('downloaded_at_utc', '模拟生成')}。",
+                    "模块职责：data 获取/清洗；research 因子/回测；report 导出；app 交互。",
                     "尚未建模：历史动态股票池、ST/退市、停复牌可成交性、冲击与滑点。",
                     "下一步：引入历史资产池、公告时点、样本外与滚动验证。",
                     "重叠收益标签应使用稳健推断；严禁把描述性 IC 当显著性结论。"], start=.78, step=.061, size=10)

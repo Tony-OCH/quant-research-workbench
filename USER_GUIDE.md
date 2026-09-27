@@ -1,10 +1,10 @@
 # 衡量量化投研工作台：操作指南
 
-工作台地址：`http://localhost:8501`。黄色提示代表模拟数据；只有显示“Tushare 真实快照”时，结果才来自同步的行情。
+在线工作台地址：`https://quant-research-workbench-hjjimztmnz2gpki7ergn9p.streamlit.app/`；本机运行通常是 `http://localhost:8501`。提交版内置真实只读快照，**离线复现不需 token**；只有出现黄色模拟数据提示时，结果才不是实证行情。
 
 ## 1. 首次配置 Tushare token
 
-1. 在浏览器登录 Tushare Pro。
+本节仅供需要更新行情的管理员参考；访问提交版并复现既有实验请直接跳到第 3 节。在浏览器登录 Tushare Pro。
 2. 进入个人主页的 token 页面，复制完整的最新 token。官方文档说明 token 是用户唯一标识，应从登录后的 Pro 网站获取。
 3. 回到工作台，在左侧 `Tushare token` 输入框粘贴。
 4. 点击 `测试连接`。出现“连接成功”后再点击 `保存到本机`。
