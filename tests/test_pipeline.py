@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from quantlab import data
+from quantlab.auth import password_matches
 from quantlab.data import clean_prices
 from quantlab.research import Config, backtest, factor_panel, metrics
 
@@ -23,6 +24,11 @@ def small_panel():
 
 
 class PipelineTests(unittest.TestCase):
+    def test_admin_password_supports_unicode(self):
+        self.assertTrue(password_matches("中文密码123", "中文密码123"))
+        self.assertFalse(password_matches("中文密码124", "中文密码123"))
+        self.assertFalse(password_matches("anything", ""))
+
     def test_private_token_roundtrip(self):
         with TemporaryDirectory() as folder:
             secret = Path(folder) / ".streamlit" / "secrets.toml"

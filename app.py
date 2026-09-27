@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import hmac
 import os
 from datetime import date
 
@@ -12,6 +11,7 @@ import streamlit as st
 
 from quantlab.data import (DEFAULT_CODES, RAW, ROOT, clean_prices, load_saved_token,
                            load_snapshot, save_token, sync_tushare, test_token)
+from quantlab.auth import password_matches
 from quantlab.research import FACTOR_CARDS, Config, backtest, diagnose, factor_panel, metrics
 
 st.set_page_config(page_title="衡量 | 量化投研工作台", layout="wide")
@@ -52,7 +52,7 @@ with st.sidebar:
         expected_password = secret("ADMIN_PASSWORD")
         with st.expander("管理员数据更新"):
             supplied_password = st.text_input("管理员密码", type="password")
-            admin_ok = bool(expected_password) and hmac.compare_digest(supplied_password, expected_password)
+            admin_ok = password_matches(supplied_password, expected_password)
             st.caption("在线访客只能查看和调整研究参数；数据更新需要管理员密码。")
     else:
         saved_token = load_saved_token()
