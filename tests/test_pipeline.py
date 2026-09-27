@@ -9,7 +9,7 @@ import pandas as pd
 from quantlab import data
 from quantlab.auth import password_matches
 from quantlab.data import clean_prices
-from quantlab.research import Config, backtest, factor_panel, metrics
+from quantlab.research import Config, backtest, diagnose, factor_panel, metrics
 
 
 def small_panel():
@@ -53,6 +53,12 @@ class PipelineTests(unittest.TestCase):
         changed = factor_panel(altered)
         prior = original["date"] < original["date"].max()
         np.testing.assert_allclose(original.loc[prior, "momentum20"], changed.loc[prior, "momentum20"], equal_nan=True)
+
+    def test_factor_diagnostics_without_optional_scipy(self):
+        ic, groups, summary = diagnose(factor_panel(small_panel()), "momentum20")
+        self.assertFalse(ic.empty)
+        self.assertFalse(groups.empty)
+        self.assertTrue(np.isfinite(summary["rank_ic_mean"]))
 
     def test_next_open_execution_and_fees(self):
         panel = factor_panel(small_panel())

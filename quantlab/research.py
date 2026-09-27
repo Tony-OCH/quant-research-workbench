@@ -51,7 +51,7 @@ def diagnose(panel: pd.DataFrame, factor: str, horizon: int = 5, groups: int = 5
         if len(day) < max(6, groups):
             continue
         ic = day["value"].corr(day["forward_return"])
-        rank_ic = day["value"].corr(day["forward_return"], method="spearman")
+        rank_ic = day["value"].rank().corr(day["forward_return"].rank())
         rows.append({"date": date, "ic": ic, "rank_ic": rank_ic, "n": len(day)})
         ordered = day.sort_values(["value", "asset"])
         ordered = ordered.assign(group=np.floor(np.arange(len(ordered)) * groups / len(ordered)).astype(int) + 1)
