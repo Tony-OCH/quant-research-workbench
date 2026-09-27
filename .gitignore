@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+data/raw/
+data/processed/
+output/
+brief-*.png
+report-check-*.png
+.streamlit/config.toml.local

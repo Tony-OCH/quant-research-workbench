@@ -1,0 +1,66 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+
+from quantlab import data
+from quantlab.data import clean_prices
+from quantlab.research import Config, backtest, factor_panel, metrics
+
+
+def small_panel():
+    dates = pd.bdate_range("2024-01-01", periods=28)
+    rows = []
+    for i, asset in enumerate(["A", "B", "C", "D", "E", "F"]):
+        for j, date in enumerate(dates):
+            price = (10 + i) * (1.004 + i * 0.001) ** j
+            rows.append({"date": date, "asset": asset, "open_adj": price,
+                         "close_adj": price, "open": price, "close": price})
+    return pd.DataFrame(rows)
+
+
+class PipelineTests(unittest.TestCase):
+    def test_private_token_roundtrip(self):
+        with TemporaryDirectory() as folder:
+            secret = Path(folder) / ".streamlit" / "secrets.toml"
+            with patch.object(data, "SECRETS", secret):
+                data.save_token("abcdefghijklmnopqrstuvwxyz123456")
+                self.assertEqual(data.load_saved_token(), "abcdefghijklmnopqrstuvwxyz123456")
+                self.assertNotIn("token", secret.parent.parent.as_posix().lower())
+
+    def test_adjustment_reconciles_split(self):
+        raw = pd.DataFrame({"ts_code": ["A", "A"], "trade_date": ["20240102", "20240103"],
+                            "open": [20, 10], "close": [20, 10], "vol": [100, 200],
+                            "adj_factor": [1, 2]})
+        clean, quality = clean_prices(raw, {"source": "test", "sample": True})
+        self.assertEqual(quality["clean_rows"], 2)
+        self.assertAlmostEqual(clean.iloc[0]["close_adj"], clean.iloc[1]["close_adj"])
+
+    def test_factor_is_past_only(self):
+        panel = small_panel()
+        original = factor_panel(panel)
+        altered = panel.copy()
+        altered.loc[altered["date"] == altered["date"].max(), "close_adj"] *= 100
+        changed = factor_panel(altered)
+        prior = original["date"] < original["date"].max()
+        np.testing.assert_allclose(original.loc[prior, "momentum20"], changed.loc[prior, "momentum20"], equal_nan=True)
+
+    def test_next_open_execution_and_fees(self):
+        panel = factor_panel(small_panel())
+        free, free_trades, _ = backtest(panel, Config(top_n=2, buy_bps=0, sell_bps=0))
+        paid, trades, positions = backtest(panel, Config(top_n=2, buy_bps=10, sell_bps=12))
+        first_trade = trades.iloc[0]["date"]
+        self.assertGreater(first_trade, panel["date"].iloc[20])
+        self.assertEqual(float(paid.loc[paid["date"] < first_trade, "cost"].sum()), 0)
+        self.assertAlmostEqual(trades["fee"].sum(), paid["cost"].sum())
+        self.assertLess(paid.iloc[-1]["nav"], free.iloc[-1]["nav"])
+        self.assertGreater(len(free_trades), 0)
+        self.assertGreater(len(positions), 0)
+        self.assertAlmostEqual(metrics(paid)["total_return"], paid.iloc[-1]["nav"] / paid.iloc[0]["nav"] - 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
