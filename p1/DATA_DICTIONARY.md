@@ -2,7 +2,7 @@
 
 ## 原始快照
 
-`data/seed/tushare_daily.csv` 与 `data/seed/metadata.json` 是本次真实 Tushare 快照（下载 UTC：2026-09-27T03:40:46.170451+00:00）。20 个固定代码、日期 2023-01-03 至 2026-09-24、18,100 行；`sample=false`。`trade_date` 按 `YYYYMMDD` 字符串读取，防止日期格式漂移。`ts_code + trade_date` 为预期唯一键。
+`data/seed/tushare_daily.csv` 与 `data/seed/metadata.json` 是本次真实 Tushare 快照（下载 UTC：2026-11-01T09:26:31.363252+00:00）。20 个固定代码、日期 2023-01-03 至 2026-10-30、18,500 行；`sample=false`。2026-11-01 为周日，因此最近可用交易日为 2026-10-30。`trade_date` 按 `YYYYMMDD` 字符串读取，防止日期格式漂移。`ts_code + trade_date` 为预期唯一键。
 
 | 字段 | 类型/单位 | 来源和说明 |
 |---|---|---|

@@ -75,7 +75,7 @@
 
 ```powershell
 $env:TUSHARE_TOKEN = "你的 token"
-python run.py sync --start 2023-01-01 --end 2026-09-27
+python run.py sync --start 2023-01-01 --end 2026-11-01
 python run.py study --factor momentum20 --rebalance 5 --top-n 5 --buy-bps 10 --sell-bps 12
 python -m unittest discover -s tests -v
 ```

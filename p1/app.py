@@ -122,7 +122,17 @@ st.caption(f"{mode_label} · A 股日频 · {quality['start']} 至 {quality['end
 if metadata["sample"]:
     st.warning("当前为确定性模拟样例，仅供功能演示。图表和绩效不代表真实市场表现；输入 Tushare token 并同步后再撰写实证结论。")
 else:
-    st.info(f"真实数据快照：{metadata.get('downloaded_at_utc', '未知时间')} UTC。固定样本名单可能存在幸存者偏差；本平台不构成投资建议。")
+    snapshot_end = pd.Timestamp(quality["end"]).date()
+    snapshot_age = max(0, (date.today() - snapshot_end).days)
+    freshness = f"行情截至 {snapshot_end.isoformat()}，距今天 {snapshot_age} 个自然日。"
+    message = (
+        f"{freshness} 快照下载时间：{metadata.get('downloaded_at_utc', '未知时间')} UTC。"
+        "固定样本名单可能存在幸存者偏差；本平台不构成投资建议。"
+    )
+    if snapshot_age > 7:
+        st.warning(f"数据可能已经过期：{message}")
+    else:
+        st.info(message)
 
 overview, factors_tab, strategy_tab, data_tab, help_tab = st.tabs(["总览", "因子研究", "策略与交易", "数据与复现", "操作指南"])
 with overview:
