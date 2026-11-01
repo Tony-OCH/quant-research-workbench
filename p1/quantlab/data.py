@@ -149,10 +149,10 @@ def demo_data() -> tuple[pd.DataFrame, dict]:
     }
 
 
-def load_snapshot() -> tuple[pd.DataFrame, dict]:
-    path = RAW / "tushare_daily.csv"
-    metadata_path = RAW / "metadata.json"
-    if not path.exists():
+def load_snapshot(seed_only: bool = False) -> tuple[pd.DataFrame, dict]:
+    path = SEED / "tushare_daily.csv" if seed_only else RAW / "tushare_daily.csv"
+    metadata_path = SEED / "metadata.json" if seed_only else RAW / "metadata.json"
+    if not seed_only and not path.exists():
         path = SEED / "tushare_daily.csv"
         metadata_path = SEED / "metadata.json"
     if path.exists() and metadata_path.exists():

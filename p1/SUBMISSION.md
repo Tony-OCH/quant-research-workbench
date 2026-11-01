@@ -40,7 +40,7 @@ data/processed/prices.csv
        +--> app.py: Streamlit 参数与可视化
 ```
 
-`quantlab/auth.py` 仅校验云端数据同步的管理员密码；普通访客可以查看和调整研究参数。云端密钥保存在 Streamlit Secrets，本地 `.streamlit/secrets.toml` 被 Git 忽略。因子诊断的秩相关直接用 pandas 排名后相关，避免额外 SciPy 依赖。数据快照公开给读者复算，token 不随提交包分发。
+公开云端始终读取 GitHub 中的版本化只读快照，不提供云端数据写入，因此不再需要管理员密码。Tushare token 仅保存在本地 `.streamlit/secrets.toml`，该文件被 Git 忽略；管理员在本地同步并验证后再发布快照。因子诊断的秩相关直接用 pandas 排名后相关，避免额外 SciPy 依赖。数据快照公开给读者复算，token 不随提交包分发。
 
 AI 用于辅助代码、界面、文档与报告生成；数据来源、参数、输出与局限应以本仓库代码和固定快照复核。没有进行实盘交易或样本外验证。
 

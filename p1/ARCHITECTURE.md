@@ -19,7 +19,7 @@ flowchart LR
 | `quantlab/report.py` | 将同一次运行的汇总和账本排版成 8 页 PDF | CSV/汇总 → `research_report.pdf` |
 | `app.py` | 提供参数、质量、图表、下载与云端只读访问 | Streamlit 页面 |
 | `run.py` | 保证不用 UI 也能同步和复现 | CLI → `output/` |
-| `quantlab/auth.py` | 云端管理员密码的常量时间比较，保护数据更新 | Streamlit Secrets |
+| `quantlab/auth.py` | 保留的凭证比较工具及测试，不参与当前公开部署 | 本地测试 |
 
 ## 关键取舍
 

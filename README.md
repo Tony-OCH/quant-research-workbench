@@ -34,12 +34,12 @@ Branch: main
 Main file path: app.py
 ```
 
-The existing Project 1 Secrets remain valid. Project 2 uses committed read-only data and requires no additional secret.
+Only `DEPLOYMENT_MODE = "cloud"` is required in Streamlit Secrets. Both projects use committed read-only snapshots in the public deployment.
 
 ## Security
 
-- Tushare tokens and administrator passwords are never committed.
-- Public visitors can change research parameters but cannot synchronize Project 1 data without the administrator password.
+- Tushare tokens are never committed and are used only for local data acquisition.
+- Public visitors can change research parameters, while Project 1 always reads the versioned GitHub snapshot in cloud mode.
 - Project 2 is fully read-only in the public app.
 
 See `p1/README.md` and `p2/README.md` for project-specific research methods and reproduction commands.

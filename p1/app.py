@@ -9,9 +9,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from quantlab.data import (DEFAULT_CODES, RAW, ROOT, clean_prices, load_saved_token,
+from quantlab.data import (DEFAULT_CODES, RAW, ROOT, SEED, clean_prices, load_saved_token,
                            load_snapshot, save_token, sync_tushare, test_token)
-from quantlab.auth import password_matches
 from quantlab.research import FACTOR_CARDS, Config, backtest, diagnose, factor_panel, metrics
 
 st.markdown("""
@@ -27,8 +26,8 @@ st.markdown("""
 
 
 @st.cache_data(show_spinner=False)
-def prepare(version: str):
-    raw, metadata = load_snapshot()
+def prepare(version: str, seed_only: bool):
+    raw, metadata = load_snapshot(seed_only=seed_only)
     prices, quality = clean_prices(raw, metadata)
     return factor_panel(prices), metadata, quality
 
@@ -47,12 +46,7 @@ with st.sidebar:
     st.title("衡量")
     st.caption("统一量化投研平台 · A股因子研究")
     if cloud_mode:
-        token = secret("TUSHARE_TOKEN")
-        expected_password = secret("ADMIN_PASSWORD")
-        with st.expander("管理员数据更新"):
-            supplied_password = st.text_input("管理员密码", type="password")
-            admin_ok = password_matches(supplied_password, expected_password)
-            st.caption("在线访客只能查看和调整研究参数；数据更新需要管理员密码。")
+        st.caption("公开站点使用 GitHub 中的版本化只读快照；无需管理员密码。")
     else:
         saved_token = load_saved_token()
         token = st.text_input("Tushare token", value=os.getenv("TUSHARE_TOKEN", saved_token), type="password",
@@ -75,26 +69,25 @@ with st.sidebar:
             st.caption("已检测到本机私密 token。")
         else:
             st.caption("尚未保存 token。登录 Tushare 后，在个人中心复制 token 并粘贴到上方。")
-        admin_ok = True
-    with st.expander("数据同步", expanded=not (RAW / "tushare_daily.csv").exists() and not cloud_mode):
-        start = st.date_input("开始日期", date(2023, 1, 1))
-        end = st.date_input("结束日期", date.today())
-        codes = st.text_area("A 股代码（逗号或换行分隔）", ", ".join(DEFAULT_CODES), height=100)
-        parsed_codes = [c.strip().upper() for c in codes.replace("\n", ",").split(",") if c.strip()]
-        st.caption(f"预计 {1 + 2 * len(parsed_codes)} 次 API 请求；基础会员建议先用 5–20 只股票测试。")
-        if st.button("从 Tushare 同步", type="primary", use_container_width=True,
-                     disabled=not admin_ok or not bool(token)):
-            try:
-                progress_bar = st.progress(0, text="准备同步...")
-                def update_progress(done, total, code):
-                    progress_bar.progress(done / max(1, total), text=f"{done}/{total} · {code}")
-                sync_tushare(token, str(start), str(end), parsed_codes, progress=update_progress)
-                progress_bar.progress(1.0, text="同步完成")
-                st.cache_data.clear()
-                st.success("快照已保存。")
-                st.rerun()
-            except Exception as exc:
-                st.error(str(exc))
+        with st.expander("数据同步", expanded=not (RAW / "tushare_daily.csv").exists()):
+            start = st.date_input("开始日期", date(2023, 1, 1))
+            end = st.date_input("结束日期", date.today())
+            codes = st.text_area("A 股代码（逗号或换行分隔）", ", ".join(DEFAULT_CODES), height=100)
+            parsed_codes = [c.strip().upper() for c in codes.replace("\n", ",").split(",") if c.strip()]
+            st.caption(f"预计 {1 + 2 * len(parsed_codes)} 次 API 请求；基础会员建议先用 5–20 只股票测试。")
+            if st.button("从 Tushare 同步", type="primary", use_container_width=True,
+                         disabled=not bool(token)):
+                try:
+                    progress_bar = st.progress(0, text="准备同步...")
+                    def update_progress(done, total, code):
+                        progress_bar.progress(done / max(1, total), text=f"{done}/{total} · {code}")
+                    sync_tushare(token, str(start), str(end), parsed_codes, progress=update_progress)
+                    progress_bar.progress(1.0, text="同步完成")
+                    st.cache_data.clear()
+                    st.success("快照已保存。")
+                    st.rerun()
+                except Exception as exc:
+                    st.error(str(exc))
     st.divider()
     factor = st.selectbox("研究因子", list(FACTOR_CARDS), format_func=lambda x: FACTOR_CARDS[x]["name"])
     frequency = st.segmented_control("调仓周期", ["每 5 日", "每 20 日"], default="每 5 日")
@@ -102,9 +95,10 @@ with st.sidebar:
     buy_bps = st.number_input("买入费用（bp）", 0.0, 100.0, 10.0, 1.0)
     sell_bps = st.number_input("卖出费用（bp）", 0.0, 100.0, 12.0, 1.0)
 
-version = str((RAW / "metadata.json").stat().st_mtime_ns) if (RAW / "metadata.json").exists() else "demo"
+snapshot_metadata = (SEED if cloud_mode else RAW) / "metadata.json"
+version = str(snapshot_metadata.stat().st_mtime_ns) if snapshot_metadata.exists() else "demo"
 try:
-    panel, metadata, quality = prepare(version)
+    panel, metadata, quality = prepare(version, cloud_mode)
     config = Config(factor=factor, rebalance=5 if frequency == "每 5 日" else 20,
                     top_n=top_n, buy_bps=buy_bps, sell_bps=sell_bps)
     ledger, trades, positions = backtest(panel, config)
