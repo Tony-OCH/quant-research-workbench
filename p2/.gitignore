@@ -3,3 +3,4 @@ __pycache__/
 .streamlit/secrets.toml
 tmp/
 .pytest_cache/
+output/*.zip

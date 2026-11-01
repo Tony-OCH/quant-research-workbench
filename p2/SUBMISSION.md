@@ -11,6 +11,13 @@
 - [x] Controlled strategy extension with return, ES, turnover, and costs.
 - [x] Five automated tests covering data, formulas, ES, constraints, and the core direction.
 - [x] Eight-page PDF report in `output/pdf/`.
+- [x] Submission ZIP with requirement mapping and SHA-256 manifest.
+
+Build the final package with:
+
+```bash
+python scripts/build_submission.py
+```
 
 ## Streamlit Cloud
 
