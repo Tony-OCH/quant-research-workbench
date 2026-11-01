@@ -48,15 +48,15 @@ Build the report after `reproduce.py`:
 python scripts/build_report.py
 ```
 
-## Deploy a second Streamlit app
+## Unified Streamlit deployment
 
-In Streamlit Community Cloud, select the existing GitHub repository and set **Main file path** to:
+Project 2 is published as the **论文复现** page of the repository's unified Streamlit application. Streamlit Community Cloud should use the repository root entry point:
 
 ```text
-p2/app.py
+app.py
 ```
 
-This Project 2 app uses no token and no login. The frozen data are read-only and can be viewed by anyone with the deployed URL.
+Do not create a second cloud app. The existing public URL serves both Project 1 and Project 2 through the shared sidebar navigation. Project 2 uses no token and no login; its frozen data are read-only and can be viewed by anyone with the deployed URL. `p2/app.py` remains available as a standalone local debugging entry point.
 
 ## Reproducibility controls
 

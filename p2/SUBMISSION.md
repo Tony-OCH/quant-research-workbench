@@ -14,4 +14,4 @@
 
 ## Streamlit Cloud
 
-Create a second app from the same repository and use `p2/app.py` as the main file. No Secrets are required for Project 2.
+Use the repository root `app.py` as the only Streamlit Cloud main file. Project 2 appears as the **论文复现** page in the unified public application, while Project 1 appears as **A股因子研究**. No additional Secrets are required for Project 2.

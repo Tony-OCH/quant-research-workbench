@@ -15,7 +15,6 @@ from fxhedge.model import ORIGINAL_EUROPE, expected_shortfall, rolling_backtest,
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "output" / "pdf" / "CF2026_Project2_Replication_Report.pdf"
 
-st.set_page_config(page_title="衡量 | 汇率对冲复现工作台", layout="wide")
 st.markdown(
     """
 <style>
@@ -61,7 +60,7 @@ prices, returns, quality = load_research()
 
 with st.sidebar:
     st.title("衡量")
-    st.caption("汇率对冲复现工作台 · Project 2")
+    st.caption("统一量化投研平台 · 论文复现")
     alpha = st.slider("尾部概率 α", 0.05, 0.20, 0.10, 0.01, help="论文基准为 10%。")
     investor_label = st.radio("投资者计价口径", ["非美国投资者", "美国投资者"], horizontal=False)
     investor = "non_us" if investor_label == "非美国投资者" else "us"
