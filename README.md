@@ -14,6 +14,8 @@ streamlit run app.py
 
 The sidebar navigation switches between the two projects without mixing their data or model code.
 
+On Windows, double-click `update_public_data.bat` to synchronize, validate, test, commit, and publish the latest Project 1 Tushare snapshot. The script stages only `p1/data/seed/tushare_daily.csv` and `p1/data/seed/metadata.json`.
+
 ## Repository layout
 
 ```text

@@ -19,6 +19,8 @@
 
 面向首次使用者的逐步说明见 [USER_GUIDE.md](USER_GUIDE.md)，工作台内也新增了“操作指南”页。
 
+公开快照日常更新可在仓库根目录双击 `update_public_data.bat`。脚本会读取本地保存的 token，完成同步、质量检查、自动测试、指定文件提交与 GitHub 推送；公开 Streamlit 应用随后自动部署。
+
 ## Tushare 真实数据
 
 在侧边栏填入 token，先点击“测试连接”，成功后点击“保存到本机”；再调整日期和股票代码，点击“从 Tushare 同步”。私密凭证只保存在 `.streamlit/secrets.toml`，已被 Git 忽略。也可从命令行运行：
