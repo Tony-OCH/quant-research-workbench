@@ -1,0 +1,4 @@
+asset,start,end,daily_rows,missing_price,source
+equity_local,2014-01-02,2024-02-23,2604,0,https://raw.githubusercontent.com/kennethpwall1/LHL-Final-Project-Stock-Price-Prediction/main/data/raw/index/Euro%20Stoxx%2050%20Historical%20Data.csv
+fx_local_per_usd,1999-01-04,2026-10-30,7126,0,ECB EXR D.USD.EUR.SP00.A via DBnomics; inverted to EUR per USD
+gold_usd,2014-01-02,2024-02-23,2631,0,https://raw.githubusercontent.com/kennethpwall1/LHL-Final-Project-Stock-Price-Prediction/main/data/raw/commodity/Gold%20Futures%20Historical%20Data.csv

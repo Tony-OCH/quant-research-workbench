@@ -1,0 +1,11 @@
+investor,model,asset,weight_pct
+Non-US investor,Two assets,Gold,61.90424609940071
+Non-US investor,Two assets,Equity,38.095753900599306
+Non-US investor,Three assets,Gold,21.288036320674912
+Non-US investor,Three assets,FX,69.42189876648798
+Non-US investor,Three assets,Equity,9.290064912837103
+US investor,Two assets,Gold,60.81534243103878
+US investor,Two assets,Equity,39.18465756896122
+US investor,Three assets,Gold,21.271229459943207
+US investor,Three assets,FX,65.32641297266737
+US investor,Three assets,Equity,13.40235756738942

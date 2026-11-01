@@ -1,0 +1,22 @@
+{
+  "sample": {
+    "weekly_start": "2014-01-10",
+    "weekly_end": "2024-02-23",
+    "weekly_rows": 529,
+    "train_rows": 312,
+    "test_rows": 217
+  },
+  "alpha": 0.1,
+  "seed": 2026,
+  "cost_bps": 10.0,
+  "non_us_oos_benefit_pct_point": 1.5235623852875617,
+  "us_oos_benefit_pct_point": 1.6176476344344608,
+  "non_us_oos_benefit_ci_pct_point": [
+    0.6064919860766679,
+    2.846729374386415
+  ],
+  "us_oos_benefit_ci_pct_point": [
+    0.8398084304046843,
+    2.6558016065998404
+  ]
+}

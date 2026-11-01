@@ -1,0 +1,22 @@
+{
+  "snapshot_created": "2026-11-01T08:28:53.923798+00:00",
+  "files": {
+    "equity_local": {
+      "url": "https://raw.githubusercontent.com/kennethpwall1/LHL-Final-Project-Stock-Price-Prediction/main/data/raw/index/Euro%20Stoxx%2050%20Historical%20Data.csv",
+      "sha256": "174948211f9cb1cf1469f013468ffd891643e04768ca55ad2c5b070feab6e837",
+      "license_note": "Publicly accessible educational GitHub dataset; original vendor provenance is Investing.com."
+    },
+    "gold_usd": {
+      "url": "https://raw.githubusercontent.com/kennethpwall1/LHL-Final-Project-Stock-Price-Prediction/main/data/raw/commodity/Gold%20Futures%20Historical%20Data.csv",
+      "sha256": "47b33f58093d5a01326afdc6231d74c644fa8c94c8809ce97f93090233ff75ae",
+      "license_note": "Publicly accessible educational GitHub dataset; original vendor provenance is Investing.com."
+    },
+    "fx_local_per_usd": {
+      "url": "https://api.db.nomics.world/v22/series/ECB/EXR/D.USD.EUR.SP00.A?observations=1",
+      "sha256": "673a0b665ba439787b9743a49230aa50b2ca905d26421e0959a90acdcffabb9a",
+      "license_note": "ECB reference exchange rate redistributed by DBnomics.",
+      "transformation": "1 / (USD per EUR) = EUR per USD"
+    }
+  },
+  "normalized_sha256": "eb2e22a06430f8e4cc53862591018a0fed4fd322f1843d5b81eaffb80cd986f4"
+}
