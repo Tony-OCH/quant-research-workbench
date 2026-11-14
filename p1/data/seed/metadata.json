@@ -1,9 +1,9 @@
 {
   "source": "Tushare Pro daily + adj_factor + trade_cal",
   "sample": false,
-  "downloaded_at_utc": "2026-11-06T11:29:06.579927+00:00",
+  "downloaded_at_utc": "2026-11-14T14:15:41.768768+00:00",
   "start": "2023-01-01",
-  "end": "2026-11-06",
+  "end": "2026-11-14",
   "codes": [
     "000001.SZ",
     "000002.SZ",
@@ -26,9 +26,9 @@
     "601888.SH",
     "603259.SH"
   ],
-  "rows": 18600,
+  "rows": 18700,
   "price_unit": "CNY/share",
   "volume_unit": "100 shares (lot)",
-  "reference_date": "20261106",
+  "reference_date": "20261113",
   "data_version": "tushare-pro-snapshot-v1"
 }
