@@ -1,5 +1,7 @@
 # 衡量：统一量化投研平台
 
+**在线访问：** [https://quant-research-workbench-hjjimztmnz2gpki7ergn9p.streamlit.app/](https://quant-research-workbench-hjjimztmnz2gpki7ergn9p.streamlit.app/)
+
 This repository contains one public Streamlit application with two first-class research pages:
 
 1. **A股因子研究** (`p1/`) - Tushare-based factor diagnostics, backtests, trading costs, holdings, and reproducible reports.
