@@ -1,0 +1,96 @@
+{
+ "momentum20_max_abs_diff": 0.0,
+ "momentum20_nan_mismatch": 0,
+ "reversal5_max_abs_diff": 0.0,
+ "reversal5_nan_mismatch": 0,
+ "vol20_max_abs_diff": 0.0,
+ "vol20_nan_mismatch": 0,
+ "lowvol20_max_abs_diff": 0.0,
+ "lowvol20_nan_mismatch": 0,
+ "z_vol20_max_abs_diff": 0.0,
+ "z_vol20_nan_mismatch": 0,
+ "z_log_size_max_abs_diff": 0.0,
+ "z_log_size_nan_mismatch": 0,
+ "vol20_nan_rows": 400,
+ "vol20_nan_days": 20,
+ "tol20_resid_max_abs_diff": 0.0,
+ "signal_prev_day_top5_ok": 0,
+ "signal_prev_day_top5_total": 6,
+ "signal_bad_examples": [
+  {
+   "date": "2023-02-07",
+   "chosen": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ],
+   "top_prev": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ],
+   "top_same": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ]
+  },
+  {
+   "date": "2023-02-14",
+   "chosen": [
+    "600000.SH",
+    "600036.SH",
+    "600900.SH"
+   ],
+   "top_prev": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ],
+   "top_same": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ]
+  },
+  {
+   "date": "2023-02-21",
+   "chosen": [
+    "600000.SH",
+    "600519.SH",
+    "600900.SH"
+   ],
+   "top_prev": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ],
+   "top_same": [
+    "000333.SZ",
+    "600000.SH",
+    "600036.SH",
+    "600519.SH",
+    "600900.SH"
+   ]
+  }
+ ],
+ "trade_notional_open_max_err": 303437.7596230743,
+ "trade_notional_close_max_err": 303437.7596230743,
+ "trades": 997,
+ "first_trade_date": "2023-02-07",
+ "ledger_first_nav": 1000000.0,
+ "nav_rows": 926,
+ "nav_matches_shipped_max_abs_diff": 2.3283064365386963e-10
+}

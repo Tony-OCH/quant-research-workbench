@@ -1,0 +1,163 @@
+{
+  "data": {
+    "duplicate_keys": 0,
+    "null_turnover_rate_f": 0,
+    "nonpositive_turnover_rate_f": 0,
+    "price_rows": 18900,
+    "turnover_rows": 18900,
+    "turnover_coverage": 1.0,
+    "assets": 20,
+    "dates": 945,
+    "start": "2023-01-03",
+    "end": "2026-11-27",
+    "pass": true
+  },
+  "hand_calculation": [
+    {
+      "asset": "600519.SH",
+      "date": "2024-06-28",
+      "expected": {
+        "reversal5": 0.0024541128484024677,
+        "tol20": -0.6884,
+        "combo_ab": 0.15983629343014477
+      },
+      "actual": {
+        "reversal5": 0.0024541128484024677,
+        "tol20": -0.6884,
+        "combo_ab": 0.15983629343014477
+      },
+      "abs_diff": {
+        "reversal5": 0.0,
+        "tol20": 0.0,
+        "combo_ab": 0.0
+      },
+      "pass": true
+    },
+    {
+      "asset": "000001.SZ",
+      "date": "2024-03-15",
+      "expected": {
+        "reversal5": -0.021194605009633882,
+        "tol20": -2.79416,
+        "combo_ab": -0.4147229086852103
+      },
+      "actual": {
+        "reversal5": -0.021194605009633882,
+        "tol20": -2.7941599999999998,
+        "combo_ab": -0.41472290868521
+      },
+      "abs_diff": {
+        "reversal5": 0.0,
+        "tol20": 4.440892098500626e-16,
+        "combo_ab": 2.7755575615628914e-16
+      },
+      "pass": true
+    }
+  ],
+  "lookahead": {
+    "cutoff": "2024-06-28",
+    "max_abs_diff_by_factor": {
+      "momentum20": 0.0,
+      "reversal5": 0.0,
+      "lowvol20": 0.0,
+      "tol20": 0.0,
+      "tol5": 0.0,
+      "tol60": 0.0,
+      "tol120": 0.0,
+      "tol20_total": 0.0,
+      "toa20": 0.0,
+      "tov20": 0.0,
+      "toc5": 0.0,
+      "toc5_hi": 0.0,
+      "combo_ab": 0.0,
+      "tol20_resid": 0.0
+    },
+    "rows_compared": 7180,
+    "pass": true
+  },
+  "label": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "coverage": {
+    "factors": [
+      {
+        "factor": "reversal5",
+        "valid_rows": 18800,
+        "coverage": 0.9947089947089947,
+        "days_with_5plus": 940,
+        "trading_days": 945,
+        "insufficient_cross_section_days": 0,
+        "zero_variance_days": 0,
+        "first_valid": "2023-01-10"
+      },
+      {
+        "factor": "tol20",
+        "valid_rows": 18520,
+        "coverage": 0.9798941798941799,
+        "days_with_5plus": 926,
+        "trading_days": 945,
+        "insufficient_cross_section_days": 0,
+        "zero_variance_days": 0,
+        "first_valid": "2023-02-06"
+      },
+      {
+        "factor": "tol60",
+        "valid_rows": 17720,
+        "coverage": 0.9375661375661376,
+        "days_with_5plus": 886,
+        "trading_days": 945,
+        "insufficient_cross_section_days": 0,
+        "zero_variance_days": 0,
+        "first_valid": "2023-04-03"
+      },
+      {
+        "factor": "toa20",
+        "valid_rows": 18520,
+        "coverage": 0.9798941798941799,
+        "days_with_5plus": 926,
+        "trading_days": 945,
+        "insufficient_cross_section_days": 0,
+        "zero_variance_days": 0,
+        "first_valid": "2023-02-06"
+      },
+      {
+        "factor": "toc5",
+        "valid_rows": 18520,
+        "coverage": 0.9798941798941799,
+        "days_with_5plus": 926,
+        "trading_days": 945,
+        "insufficient_cross_section_days": 0,
+        "zero_variance_days": 0,
+        "first_valid": "2023-02-06"
+      },
+      {
+        "factor": "combo_ab",
+        "valid_rows": 18520,
+        "coverage": 0.9798941798941799,
+        "days_with_5plus": 926,
+        "trading_days": 945,
+        "insufficient_cross_section_days": 0,
+        "zero_variance_days": 0,
+        "first_valid": "2023-02-06"
+      }
+    ],
+    "pass": true
+  },
+  "combo": {
+    "max_abs_diff": 0.0,
+    "common_sample_max_abs_diff": 0.0,
+    "pass": true
+  },
+  "determinism": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "common_sample": {
+    "rows": 18420,
+    "dates": 921,
+    "start": "2023-02-06",
+    "end": "2026-11-20"
+  },
+  "passed": true
+}

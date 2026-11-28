@@ -2,10 +2,11 @@
 
 **在线访问：** [https://quant-research-workbench-hjjimztmnz2gpki7ergn9p.streamlit.app/](https://quant-research-workbench-hjjimztmnz2gpki7ergn9p.streamlit.app/)
 
-This repository contains one public Streamlit application with two first-class research pages:
+This repository contains one public Streamlit application with three first-class research pages:
 
 1. **A股因子研究** (`p1/`) - Tushare-based factor diagnostics, backtests, trading costs, holdings, and reproducible reports.
 2. **论文复现** (`p2/`) - a transparent replication of *The Hedging Cost of Forgetting the Exchange Rate*, including ES/CoES, optimal currency exposure, out-of-sample tests, and an 8-page report.
+3. **换手率因子** (`p3/`) - a new-turnover-factor study on top of the Project 1 platform: hypothesis and factor cards, A/B/C comparison, incremental tests (residual, Fama-MacBeth), robustness, candidate log, and a 15-page Chinese report.
 
 The public entry point remains the root application:
 
@@ -14,18 +15,19 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The sidebar navigation switches between the two projects without mixing their data or model code.
+The sidebar navigation switches between the three projects without mixing their data or model code. Project 1 and Project 3 each ship a `quantlab` package and Project 2 ships `fxhedge`; the router in `app.py` keeps `sys.path` and `sys.modules` scoped to the selected project so the same-named packages cannot leak into each other. The isolation recipe is documented in `p3/INTEGRATION.md`.
 
 On Windows, double-click `update_public_data.bat` to synchronize, validate, test, commit, and publish the latest Project 1 Tushare snapshot. The script stages only `p1/data/seed/tushare_daily.csv` and `p1/data/seed/metadata.json`.
 
 ## Repository layout
 
 ```text
-app.py                  unified Streamlit router
+app.py                  unified Streamlit router (P1 / P2 / P3)
 p1/                     A-share factor research platform
 p2/                     exchange-rate hedging paper replication
+p3/                     turnover-factor extension (Project 3)
 .streamlit/             shared public deployment configuration
-requirements.txt        union of both projects' dependencies
+requirements.txt        union of all three projects' dependencies
 ```
 
 ## Cloud deployment
@@ -38,12 +40,12 @@ Branch: main
 Main file path: app.py
 ```
 
-Only `DEPLOYMENT_MODE = "cloud"` is required in Streamlit Secrets. Both projects use committed read-only snapshots in the public deployment.
+Only `DEPLOYMENT_MODE = "cloud"` is required in Streamlit Secrets. All three projects use committed read-only snapshots in the public deployment: Project 1 always reads the versioned GitHub snapshot in cloud mode, while Projects 2 and 3 read their frozen `data/seed/` files and precomputed `output/` tables.
 
 ## Security
 
 - Tushare tokens are never committed and are used only for local data acquisition.
 - Public visitors can change research parameters, while Project 1 always reads the versioned GitHub snapshot in cloud mode.
-- Project 2 is fully read-only in the public app.
+- Projects 2 and 3 are fully read-only in the public app.
 
-See `p1/README.md` and `p2/README.md` for project-specific research methods and reproduction commands.
+See `p1/README.md`, `p2/README.md`, and `p3/README.md` for project-specific research methods and reproduction commands.

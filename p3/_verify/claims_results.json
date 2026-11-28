@@ -1,0 +1,1140 @@
+{
+ "checks": {
+  "claims.B_full_rank_ic_vs_ic_daily": {
+   "expected_claimed": 0.0839,
+   "observed_computed": 0.08389897884122251,
+   "tol": 0,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_full_rank_ic_nw_t": {
+   "expected_claimed": 4.03,
+   "observed_computed": 4.034337967604006,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_full_q5_minus_q1": {
+   "expected_claimed": 0.0041,
+   "observed_computed": 0.004072733791713295,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_holdout_rank_ic": {
+   "expected_claimed": 0.0747,
+   "observed_computed": 0.0747,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_holdout_rank_ic_nw_t": {
+   "expected_claimed": 2.28,
+   "observed_computed": 2.28,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_holdout_q5_minus_q1": {
+   "expected_claimed": 0.0051,
+   "observed_computed": 0.0051,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.candidate_log_C1_holdout_rank_ic": {
+   "expected_claimed": 0.0747,
+   "observed_computed": 0.0747,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.candidate_log_C1_holdout_nw_t": {
+   "expected_claimed": 2.28,
+   "observed_computed": 2.28,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.candidate_log_C1_dev_rank_ic": {
+   "expected_claimed": 0.0929,
+   "observed_computed": 0.0929,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.candidate_log_C1_dev_nw_t": {
+   "expected_claimed": 3.61,
+   "observed_computed": 3.61,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_annual_return": {
+   "expected_claimed": 0.144,
+   "observed_computed": 0.1439,
+   "tol": 5e-05,
+   "pass": false,
+   "note": ""
+  },
+  "claims.B_sharpe": {
+   "expected_claimed": 0.92,
+   "observed_computed": 0.92,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_max_drawdown": {
+   "expected_claimed": 0.142,
+   "observed_computed": 0.1421,
+   "tol": 5e-05,
+   "pass": false,
+   "note": ""
+  },
+  "claims.corr_spearman_mean": {
+   "expected_claimed": -0.068,
+   "observed_computed": -0.068,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.corr_yearly_2023": {
+   "expected_claimed": -0.097,
+   "observed_computed": -0.097,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.corr_yearly_2024": {
+   "expected_claimed": -0.05,
+   "observed_computed": -0.05,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.corr_yearly_2025": {
+   "expected_claimed": -0.025,
+   "observed_computed": -0.025,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.corr_yearly_2026": {
+   "expected_claimed": -0.109,
+   "observed_computed": -0.109,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.residual_rank_ic": {
+   "expected_claimed": 0.0773,
+   "observed_computed": 0.0773,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.residual_rank_ic_nw_t": {
+   "expected_claimed": 4.14,
+   "observed_computed": 4.14,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.FM_controls_zB_nw_t_doc_vs_csv": {
+   "expected_claimed": 2.41,
+   "observed_computed": 2.41,
+   "tol": 0.005,
+   "pass": true,
+   "note": "README/SUBMISSION/EXPLOG: FM NW t=2.41; A_plus_B_plus_controls row"
+  },
+  "claims.FM_B_plus_controls_zB_nw_t_doc_vs_csv": {
+   "expected_claimed": 2.63,
+   "observed_computed": 2.63,
+   "tol": 0.005,
+   "pass": true,
+   "note": "README: B+controls 2.63"
+  },
+  "claims.FM_B_only_nw_t": {
+   "expected_claimed": 1.93,
+   "observed_computed": 1.93,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.FM_B_plus_lowvol_nw_t": {
+   "expected_claimed": 2.36,
+   "observed_computed": 2.36,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.cost_0 bp": {
+   "expected_claimed": 0.155,
+   "observed_computed": 0.155,
+   "tol": 0.0005,
+   "pass": true,
+   "note": "README - cost paragraph (rounded to 0.1%)"
+  },
+  "claims.cost_10/12 bp": {
+   "expected_claimed": 0.144,
+   "observed_computed": 0.144,
+   "tol": 0.0005,
+   "pass": true,
+   "note": "README - cost paragraph (rounded to 0.1%)"
+  },
+  "claims.cost_30/30 bp": {
+   "expected_claimed": 0.125,
+   "observed_computed": 0.125,
+   "tol": 0.0005,
+   "pass": true,
+   "note": "README - cost paragraph (rounded to 0.1%)"
+  },
+  "claims.state_up_rank_ic": {
+   "expected_claimed": 0.071,
+   "observed_computed": 0.071,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.state_down_rank_ic": {
+   "expected_claimed": 0.094,
+   "observed_computed": 0.094,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.size_min_nw_t": {
+   "expected_claimed": 2.7,
+   "observed_computed": 2.68,
+   "tol": 0.051,
+   "pass": true,
+   "note": "README says 2.7-3.4"
+  },
+  "claims.size_max_nw_t": {
+   "expected_claimed": 3.4,
+   "observed_computed": 3.41,
+   "tol": 0.051,
+   "pass": true,
+   "note": "README says 2.7-3.4"
+  },
+  "claims.C_annual_return": {
+   "expected_claimed": -0.05,
+   "observed_computed": -0.05,
+   "tol": 0.0005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.C_total_cost": {
+   "expected_claimed": 243295,
+   "observed_computed": 243295,
+   "tol": 1.0,
+   "pass": true,
+   "note": ""
+  },
+  "claims.A_rank_ic": {
+   "expected_claimed": -0.0069,
+   "observed_computed": -0.0069,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.A_rank_ic_nw_t": {
+   "expected_claimed": -0.43,
+   "observed_computed": -0.43,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.A_total_cost": {
+   "expected_claimed": 228862,
+   "observed_computed": 228862,
+   "tol": 1.0,
+   "pass": true,
+   "note": ""
+  },
+  "claims.C_rank_ic": {
+   "expected_claimed": 0.0453,
+   "observed_computed": 0.0453,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.C_rank_ic_nw_t": {
+   "expected_claimed": 2.72,
+   "observed_computed": 2.72,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "claims.B_year_2023_rank_ic": {
+   "expected_claimed": 0.1127,
+   "observed_computed": 0.1127,
+   "tol": 5e-05,
+   "pass": true,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2023_nw_t": {
+   "expected_claimed": 3.54,
+   "observed_computed": 3.54,
+   "tol": 0.005,
+   "pass": true,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2024_rank_ic": {
+   "expected_claimed": 0.0747,
+   "observed_computed": 0.0747,
+   "tol": 5e-05,
+   "pass": true,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2024_nw_t": {
+   "expected_claimed": 1.19,
+   "observed_computed": 1.89,
+   "tol": 0.005,
+   "pass": false,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2025_rank_ic": {
+   "expected_claimed": 0.0213,
+   "observed_computed": 0.0213,
+   "tol": 5e-05,
+   "pass": true,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2025_nw_t": {
+   "expected_claimed": 0.72,
+   "observed_computed": 0.5,
+   "tol": 0.005,
+   "pass": false,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2026_rank_ic": {
+   "expected_claimed": 0.1356,
+   "observed_computed": 0.1356,
+   "tol": 5e-05,
+   "pass": true,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "claims.B_year_2026_nw_t": {
+   "expected_claimed": 3.38,
+   "observed_computed": 2.88,
+   "tol": 0.005,
+   "pass": false,
+   "note": "EXPERIMENT_LOG sec.6"
+  },
+  "FREEZE.dev_rank_ic.reversal5": {
+   "expected_claimed": 0.0022,
+   "observed_computed": 0.0022,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_rank_ic_t.reversal5": {
+   "expected_claimed": 0.09,
+   "observed_computed": 0.09,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_q5q1.reversal5": {
+   "expected_claimed": -0.0006,
+   "observed_computed": -0.0006,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_spread_t.reversal5": {
+   "expected_claimed": -0.27,
+   "observed_computed": -0.27,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_rank_ic.tol20": {
+   "expected_claimed": 0.0929,
+   "observed_computed": 0.0929,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_rank_ic_t.tol20": {
+   "expected_claimed": 3.61,
+   "observed_computed": 3.61,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_q5q1.tol20": {
+   "expected_claimed": 0.0031,
+   "observed_computed": 0.0031,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_spread_t.tol20": {
+   "expected_claimed": 0.82,
+   "observed_computed": 0.82,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_rank_ic.combo_ab": {
+   "expected_claimed": 0.0512,
+   "observed_computed": 0.0512,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_rank_ic_t.combo_ab": {
+   "expected_claimed": 2.3,
+   "observed_computed": 2.3,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_q5q1.combo_ab": {
+   "expected_claimed": 0.0007,
+   "observed_computed": 0.0007,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_spread_t.combo_ab": {
+   "expected_claimed": 0.26,
+   "observed_computed": 0.26,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A1.rank_ic": {
+   "expected_claimed": 0.0002,
+   "observed_computed": 0.0002,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A1.rank_ic_t": {
+   "expected_claimed": 0.01,
+   "observed_computed": 0.0079,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A1.ic_mean": {
+   "expected_claimed": -0.0123,
+   "observed_computed": -0.0123,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A1.q5q1": {
+   "expected_claimed": -0.0006,
+   "observed_computed": -0.0006,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A3.rank_ic": {
+   "expected_claimed": 0.0758,
+   "observed_computed": 0.0758,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A3.rank_ic_t": {
+   "expected_claimed": 2.81,
+   "observed_computed": 2.8122,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A3.ic_mean": {
+   "expected_claimed": 0.0502,
+   "observed_computed": 0.0502,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.A3.q5q1": {
+   "expected_claimed": 0.0028,
+   "observed_computed": 0.0028,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C1.rank_ic": {
+   "expected_claimed": 0.0929,
+   "observed_computed": 0.0929,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C1.rank_ic_t": {
+   "expected_claimed": 3.61,
+   "observed_computed": 3.6087,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C1.ic_mean": {
+   "expected_claimed": 0.0573,
+   "observed_computed": 0.0573,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C1.q5q1": {
+   "expected_claimed": 0.0031,
+   "observed_computed": 0.0031,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C2.rank_ic": {
+   "expected_claimed": 0.0785,
+   "observed_computed": 0.0785,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C2.rank_ic_t": {
+   "expected_claimed": 3.04,
+   "observed_computed": 3.0379,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C2.ic_mean": {
+   "expected_claimed": 0.047,
+   "observed_computed": 0.047,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C2.q5q1": {
+   "expected_claimed": 0.0006,
+   "observed_computed": 0.0006,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C3.rank_ic": {
+   "expected_claimed": 0.0988,
+   "observed_computed": 0.0988,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C3.rank_ic_t": {
+   "expected_claimed": 3.67,
+   "observed_computed": 3.6661,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C3.ic_mean": {
+   "expected_claimed": 0.0666,
+   "observed_computed": 0.0666,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C3.q5q1": {
+   "expected_claimed": 0.0059,
+   "observed_computed": 0.0059,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C4.rank_ic": {
+   "expected_claimed": 0.092,
+   "observed_computed": 0.092,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C4.rank_ic_t": {
+   "expected_claimed": 3.17,
+   "observed_computed": 3.1728,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C4.ic_mean": {
+   "expected_claimed": 0.0739,
+   "observed_computed": 0.0739,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C4.q5q1": {
+   "expected_claimed": 0.0044,
+   "observed_computed": 0.0044,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C5.rank_ic": {
+   "expected_claimed": 0.0728,
+   "observed_computed": 0.0728,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C5.rank_ic_t": {
+   "expected_claimed": 2.83,
+   "observed_computed": 2.8333,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C5.ic_mean": {
+   "expected_claimed": 0.0342,
+   "observed_computed": 0.0342,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C5.q5q1": {
+   "expected_claimed": 0.0007,
+   "observed_computed": 0.0007,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C6.rank_ic": {
+   "expected_claimed": -0.0094,
+   "observed_computed": -0.0094,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C6.rank_ic_t": {
+   "expected_claimed": -0.59,
+   "observed_computed": -0.5949,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C6.ic_mean": {
+   "expected_claimed": -0.0143,
+   "observed_computed": -0.0143,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C6.q5q1": {
+   "expected_claimed": -0.0031,
+   "observed_computed": -0.0031,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C7.rank_ic": {
+   "expected_claimed": 0.0018,
+   "observed_computed": 0.0018,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C7.rank_ic_t": {
+   "expected_claimed": 0.08,
+   "observed_computed": 0.0815,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C7.ic_mean": {
+   "expected_claimed": -0.002,
+   "observed_computed": -0.002,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C7.q5q1": {
+   "expected_claimed": 0.0009,
+   "observed_computed": 0.0009,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C8.rank_ic": {
+   "expected_claimed": 0.0047,
+   "observed_computed": 0.0047,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C8.rank_ic_t": {
+   "expected_claimed": 0.2,
+   "observed_computed": 0.2033,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C8.ic_mean": {
+   "expected_claimed": -0.0127,
+   "observed_computed": -0.0127,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C8.q5q1": {
+   "expected_claimed": 0.0005,
+   "observed_computed": 0.0005,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C9.rank_ic": {
+   "expected_claimed": 0.0853,
+   "observed_computed": 0.0853,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C9.rank_ic_t": {
+   "expected_claimed": 3.2,
+   "observed_computed": 3.2014,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C9.ic_mean": {
+   "expected_claimed": 0.0438,
+   "observed_computed": 0.0438,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C9.q5q1": {
+   "expected_claimed": 0.0018,
+   "observed_computed": 0.0018,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C10.rank_ic": {
+   "expected_claimed": 0.0543,
+   "observed_computed": 0.0543,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C10.rank_ic_t": {
+   "expected_claimed": 2.67,
+   "observed_computed": 2.6744,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C10.ic_mean": {
+   "expected_claimed": 0.0425,
+   "observed_computed": 0.0425,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.C10.q5q1": {
+   "expected_claimed": 0.0035,
+   "observed_computed": 0.0035,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.X1.rank_ic": {
+   "expected_claimed": 0.0512,
+   "observed_computed": 0.0512,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.X1.rank_ic_t": {
+   "expected_claimed": 2.3,
+   "observed_computed": 2.2987,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.X1.ic_mean": {
+   "expected_claimed": 0.0293,
+   "observed_computed": 0.0293,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "FREEZE.dev_cand.X1.q5q1": {
+   "expected_claimed": 0.0007,
+   "observed_computed": 0.0007,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.A1": {
+   "expected_claimed": 0.0002,
+   "observed_computed": 0.0002,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.A3": {
+   "expected_claimed": 0.0758,
+   "observed_computed": 0.0758,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C1": {
+   "expected_claimed": 0.0929,
+   "observed_computed": 0.0929,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C2": {
+   "expected_claimed": 0.0785,
+   "observed_computed": 0.0785,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C3": {
+   "expected_claimed": 0.0988,
+   "observed_computed": 0.0988,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C4": {
+   "expected_claimed": 0.092,
+   "observed_computed": 0.092,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C5": {
+   "expected_claimed": 0.0728,
+   "observed_computed": 0.0728,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C6": {
+   "expected_claimed": -0.0094,
+   "observed_computed": -0.0094,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C7": {
+   "expected_claimed": 0.0018,
+   "observed_computed": 0.0018,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C8": {
+   "expected_claimed": 0.0047,
+   "observed_computed": 0.0047,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C9": {
+   "expected_claimed": 0.0853,
+   "observed_computed": 0.0853,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.C10": {
+   "expected_claimed": 0.0234,
+   "observed_computed": 0.0234,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.dev_rank_ic.X1": {
+   "expected_claimed": 0.0512,
+   "observed_computed": 0.0512,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.A1": {
+   "expected_claimed": -0.0162,
+   "observed_computed": -0.0162,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C1": {
+   "expected_claimed": 0.0747,
+   "observed_computed": 0.0747,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C2": {
+   "expected_claimed": 0.0868,
+   "observed_computed": 0.0868,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C3": {
+   "expected_claimed": 0.0804,
+   "observed_computed": 0.0804,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C4": {
+   "expected_claimed": 0.0818,
+   "observed_computed": 0.0818,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C5": {
+   "expected_claimed": 0.0664,
+   "observed_computed": 0.0664,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C6": {
+   "expected_claimed": 0.034,
+   "observed_computed": 0.034,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C7": {
+   "expected_claimed": -0.0274,
+   "observed_computed": -0.0274,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C8": {
+   "expected_claimed": -0.0118,
+   "observed_computed": -0.0118,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C9": {
+   "expected_claimed": 0.0766,
+   "observed_computed": 0.0766,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.C10": {
+   "expected_claimed": 0.0719,
+   "observed_computed": 0.0719,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_rank_ic.X1": {
+   "expected_claimed": 0.0392,
+   "observed_computed": 0.0392,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.A1": {
+   "expected_claimed": -0.74,
+   "observed_computed": -0.74,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C1": {
+   "expected_claimed": 2.28,
+   "observed_computed": 2.28,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C2": {
+   "expected_claimed": 2.71,
+   "observed_computed": 2.71,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C3": {
+   "expected_claimed": 2.41,
+   "observed_computed": 2.41,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C4": {
+   "expected_claimed": 2.44,
+   "observed_computed": 2.44,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C5": {
+   "expected_claimed": 1.95,
+   "observed_computed": 1.95,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C6": {
+   "expected_claimed": 1.73,
+   "observed_computed": 1.73,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C7": {
+   "expected_claimed": -1.38,
+   "observed_computed": -1.38,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C8": {
+   "expected_claimed": -0.54,
+   "observed_computed": -0.54,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C9": {
+   "expected_claimed": 2.4,
+   "observed_computed": 2.4,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.C10": {
+   "expected_claimed": 3.81,
+   "observed_computed": 3.81,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_t.X1": {
+   "expected_claimed": 1.58,
+   "observed_computed": 1.58,
+   "tol": 0.005,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C1": {
+   "expected_claimed": 0.0051,
+   "observed_computed": 0.0051,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C2": {
+   "expected_claimed": 0.0077,
+   "observed_computed": 0.0077,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C3": {
+   "expected_claimed": 0.006,
+   "observed_computed": 0.006,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C4": {
+   "expected_claimed": 0.0065,
+   "observed_computed": 0.0065,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C5": {
+   "expected_claimed": 0.0017,
+   "observed_computed": 0.0017,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C6": {
+   "expected_claimed": 0.0041,
+   "observed_computed": 0.0041,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C7": {
+   "expected_claimed": -0.0025,
+   "observed_computed": -0.0025,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C8": {
+   "expected_claimed": -0.0007,
+   "observed_computed": -0.0007,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C9": {
+   "expected_claimed": 0.0041,
+   "observed_computed": 0.0041,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.C10": {
+   "expected_claimed": 0.0072,
+   "observed_computed": 0.0072,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.X1": {
+   "expected_claimed": 0.0027,
+   "observed_computed": 0.0027,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "EXPLOG.holdout_q5q1.A1": {
+   "expected_claimed": -0.001,
+   "observed_computed": -0.001,
+   "tol": 5e-05,
+   "pass": true,
+   "note": ""
+  },
+  "claims.window_holdout_5_not_weaker": {
+   "expected_claimed": true,
+   "observed_computed": true,
+   "tol": 0,
+   "pass": true,
+   "note": ""
+  },
+  "claims.window_holdout_60_not_weaker": {
+   "expected_claimed": true,
+   "observed_computed": true,
+   "tol": 0,
+   "pass": true,
+   "note": ""
+  },
+  "claims.window_holdout_120_not_weaker": {
+   "expected_claimed": true,
+   "observed_computed": true,
+   "tol": 0,
+   "pass": true,
+   "note": ""
+  }
+ },
+ "pass": 157,
+ "fail": 5
+}

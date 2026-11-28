@@ -1,0 +1,92 @@
+{
+ "1": {
+  "stream_bytes": 29072,
+  "has_0839": true,
+  "has_0747": true,
+  "chars": 549
+ },
+ "2": {
+  "stream_bytes": 31552,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 304
+ },
+ "3": {
+  "stream_bytes": 31583,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 427
+ },
+ "4": {
+  "stream_bytes": 42354,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 845
+ },
+ "5": {
+  "stream_bytes": 27781,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 397
+ },
+ "6": {
+  "stream_bytes": 108071,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 449
+ },
+ "7": {
+  "stream_bytes": 83267,
+  "has_0839": true,
+  "has_0747": false,
+  "chars": 482
+ },
+ "8": {
+  "stream_bytes": 54585,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 360
+ },
+ "9": {
+  "stream_bytes": 18273,
+  "has_0839": true,
+  "has_0747": false,
+  "chars": 328
+ },
+ "10": {
+  "stream_bytes": 38688,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 789
+ },
+ "11": {
+  "stream_bytes": 35928,
+  "has_0839": false,
+  "has_0747": true,
+  "chars": 524
+ },
+ "12": {
+  "stream_bytes": 34243,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 451
+ },
+ "13": {
+  "stream_bytes": 53841,
+  "has_0839": true,
+  "has_0747": true,
+  "chars": 733
+ },
+ "14": {
+  "stream_bytes": 52959,
+  "has_0839": false,
+  "has_0747": false,
+  "chars": 630
+ },
+ "15": {
+  "stream_bytes": 39368,
+  "has_0839": false,
+  "has_0747": true,
+  "chars": 625
+ }
+}

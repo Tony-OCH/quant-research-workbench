@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+data/raw/
+data/processed/
+brief-*.png
+report-check-*.png
+_eda_*.py
+output/run_full.log
+output/dev_screening.json
+p3_submission.zip

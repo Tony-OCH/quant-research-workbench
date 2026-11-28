@@ -1,0 +1,49 @@
+{
+  "project": "CF2026 Project 3 · 换手率因子",
+  "primary": {
+    "A": "reversal5",
+    "B": "tol20",
+    "C": "combo_ab"
+  },
+  "label_horizon": 5,
+  "backtest": {
+    "rebalance": 5,
+    "top_n": 5,
+    "buy_bps": 10,
+    "sell_bps": 12,
+    "initial_cash": 1000000
+  },
+  "sample": {
+    "start": "2023-01-03",
+    "end": "2026-11-27",
+    "dev_end": "2024-12-31",
+    "holdout_start": "2025-01-01"
+  },
+  "preprocessing": {
+    "winsor_lower": 0.025,
+    "winsor_upper": 0.975,
+    "min_assets": 5,
+    "zscore": true
+  },
+  "cost_scenarios": {
+    "0 bp": [0, 0],
+    "10/12 bp": [10, 12],
+    "30/30 bp": [30, 30]
+  },
+  "windows": {
+    "tol5": 5,
+    "tol20": 20,
+    "tol60": 60,
+    "tol120": 120
+  },
+  "inference": {
+    "newey_west_lag": 5,
+    "quintiles": 5
+  },
+  "universe": [
+    "000001.SZ", "000002.SZ", "000063.SZ", "000333.SZ", "000651.SZ",
+    "000858.SZ", "002142.SZ", "002415.SZ", "002594.SZ", "300059.SZ",
+    "300750.SZ", "600000.SH", "600036.SH", "600050.SH", "600276.SH",
+    "600519.SH", "600900.SH", "601318.SH", "601888.SH", "603259.SH"
+  ]
+}

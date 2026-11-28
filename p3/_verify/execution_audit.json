@@ -1,0 +1,42 @@
+{
+ "synthetic_holdings_match_prev_day_top2": "24/24",
+ "synthetic_holdings_match_same_day_top2": "4/24",
+ "synthetic_first_buy_asset": "A0",
+ "synthetic_units_actual": 47619.04761904762,
+ "synthetic_units_if_filled_at_open": 47619.04761904762,
+ "synthetic_units_if_filled_at_close": 50000.0,
+ "synthetic_open_fill_err": 0.0,
+ "synthetic_close_fill_err": 2380.9523809523816,
+ "synthetic_nav": 957117.3594874336,
+ "synthetic_nav_mtm_close_err": 0.0,
+ "synthetic_nav_mtm_open_err": 47855.867974371766,
+ "synthetic_first_day_nav": 1000000.0,
+ "synthetic_first_day_trades": 0,
+ "real_first_rebalance_date": "2023-02-07",
+ "real_held_equals_prev_day_top5": true,
+ "real_held_equals_same_day_top5": true,
+ "real_held": [
+  "000333.SZ",
+  "600000.SH",
+  "600036.SH",
+  "600519.SH",
+  "600900.SH"
+ ],
+ "real_prev_top5": [
+  "000333.SZ",
+  "600000.SH",
+  "600036.SH",
+  "600519.SH",
+  "600900.SH"
+ ],
+ "real_first_buys": 5,
+ "real_unit_reconcile_open_max_err": 0.0,
+ "real_first_day_trades": 0,
+ "real_first_buy_amounts": [
+  200000.0,
+  200000.0,
+  200000.0,
+  200000.0,
+  200000.0
+ ]
+}

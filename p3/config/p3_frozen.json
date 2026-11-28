@@ -1,0 +1,576 @@
+{
+  "frozen_at_utc": "2026-11-28T09:31:11.881438+00:00",
+  "phase": "after_dev_screening_before_holdout",
+  "data": {
+    "price_snapshot": "data/seed/tushare_daily.csv",
+    "turnover_snapshot": "data/seed/daily_basic.csv",
+    "start": "2023-01-03",
+    "end": "2026-11-27",
+    "assets": 20,
+    "trading_days": 945,
+    "dev": [
+      "2023-01-03",
+      "2024-12-31"
+    ],
+    "holdout": [
+      "2025-01-01",
+      "2026-11-27"
+    ],
+    "common_sample": [
+      "2023-02-06",
+      "2026-11-20"
+    ]
+  },
+  "design": {
+    "A": "reversal5",
+    "B": "tol20",
+    "C": "combo_ab",
+    "C_formula": "0.5*z(reversal5)+0.5*z(tol20)",
+    "label": "fwd5 = close_adj[t+5]/close_adj[t]-1",
+    "preprocess": "cross-sectional 2.5%/97.5% winsorise + z-score",
+    "inference": "Newey-West t, lag=5",
+    "backtest": {
+      "rebalance": 5,
+      "top_n": 5,
+      "buy_bps": 10,
+      "sell_bps": 12,
+      "execution": "t close signal -> t+1 open trade -> close mark"
+    },
+    "robustness_dimensions": [
+      "time",
+      "cost",
+      "market_state",
+      "parameter(附录)"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A1",
+      "family": "基准",
+      "factor": "reversal5",
+      "role": "基准 A",
+      "formula": "-(C[t]/C[t-5]-1)",
+      "params": "窗口 5 日",
+      "direction": "高分→高收益",
+      "period": "开发区间",
+      "name": "5日反转",
+      "ic_mean": -0.012305095459380739,
+      "ic_nw_t": -0.5168240463980599,
+      "rank_ic_mean": 0.00017783538164410067,
+      "rank_ic_nw_t": 0.007884269315253455,
+      "q5_minus_q1": -0.0005867837608256874,
+      "spread_nw_t": -0.24980340992968467,
+      "days": 479,
+      "decision": "基准",
+      "reason": "slide 示例中的经典基准，用于 A/B/C 公平对照。"
+    },
+    {
+      "id": "A2",
+      "family": "参考基准",
+      "factor": "momentum20",
+      "role": "参考基准",
+      "formula": "C[t]/C[t-20]-1",
+      "params": "窗口 20 日",
+      "direction": "高分→高收益",
+      "period": "开发区间",
+      "name": "20日动量",
+      "ic_mean": 0.014248012771205389,
+      "ic_nw_t": 0.49597145287387523,
+      "rank_ic_mean": 0.009765360826745808,
+      "rank_ic_nw_t": 0.3751726846584377,
+      "q5_minus_q1": 0.002771814794935792,
+      "spread_nw_t": 0.9626161187097767,
+      "days": 464,
+      "decision": "参考基准",
+      "reason": "P1 原有因子，仅作横向参照，不进入 A/B/C。"
+    },
+    {
+      "id": "A3",
+      "family": "参考基准",
+      "factor": "lowvol20",
+      "role": "参考基准（机制对照）",
+      "formula": "-std(r[t-19:t])",
+      "params": "窗口 20 日",
+      "direction": "高分→高收益",
+      "period": "开发区间",
+      "name": "20日低波动",
+      "ic_mean": 0.05018304040873714,
+      "ic_nw_t": 1.8468919927317426,
+      "rank_ic_mean": 0.07581996337565321,
+      "rank_ic_nw_t": 2.8121772821346323,
+      "q5_minus_q1": 0.002827540879381672,
+      "spread_nw_t": 0.8365833197971924,
+      "days": 464,
+      "decision": "参考基准",
+      "reason": "与换手率机制最接近的 P1 因子，用于检验是否只是低波动代理。"
+    },
+    {
+      "id": "C1",
+      "family": "换手率水平",
+      "factor": "tol20",
+      "role": "主因子 B",
+      "formula": "-mean(turnover_rate_f[t-19:t])",
+      "params": "自由流通口径，20 日",
+      "direction": "低换手→预期高收益",
+      "period": "开发区间",
+      "name": "换手率因子（20日）",
+      "ic_mean": 0.05731013251824016,
+      "ic_nw_t": 1.9770887865341582,
+      "rank_ic_mean": 0.09292118190056115,
+      "rank_ic_nw_t": 3.6086755851935366,
+      "q5_minus_q1": 0.0031024004955991042,
+      "spread_nw_t": 0.8188560639768387,
+      "days": 465,
+      "decision": "保留为主因子",
+      "reason": "机制与 slide 一致，20 日窗口在见结果前固定，不随开发区间微调。"
+    },
+    {
+      "id": "C2",
+      "family": "换手率水平",
+      "factor": "tol5",
+      "role": "窗口诊断",
+      "formula": "-mean(turnover_rate_f[t-4:t])",
+      "params": "5 日",
+      "direction": "同 C1",
+      "period": "开发区间",
+      "name": "换手率因子（5日，窗口诊断）",
+      "ic_mean": 0.046954721031817005,
+      "ic_nw_t": 1.5568754862656644,
+      "rank_ic_mean": 0.078452126413448,
+      "rank_ic_nw_t": 3.037872892552455,
+      "q5_minus_q1": 0.0006341672589491152,
+      "spread_nw_t": 0.178078367046711,
+      "days": 480,
+      "decision": "窗口诊断",
+      "reason": "只改变窗口，属于同一维度，不参与主因子选择。"
+    },
+    {
+      "id": "C3",
+      "family": "换手率水平",
+      "factor": "tol60",
+      "role": "窗口诊断",
+      "formula": "-mean(turnover_rate_f[t-59:t])",
+      "params": "60 日",
+      "direction": "同 C1",
+      "period": "开发区间",
+      "name": "换手率因子（60日，窗口诊断）",
+      "ic_mean": 0.06657447411559315,
+      "ic_nw_t": 2.3049362101659607,
+      "rank_ic_mean": 0.0987671076151542,
+      "rank_ic_nw_t": 3.6661119654672865,
+      "q5_minus_q1": 0.005903697360881069,
+      "spread_nw_t": 1.9044362145148772,
+      "days": 425,
+      "decision": "窗口诊断",
+      "reason": "开发区间 Rank IC 高于 20 日，但按预先规则不切换，避免追逐开发区间的噪声优势。"
+    },
+    {
+      "id": "C4",
+      "family": "换手率水平",
+      "factor": "tol120",
+      "role": "窗口诊断",
+      "formula": "-mean(turnover_rate_f[t-119:t])",
+      "params": "120 日",
+      "direction": "同 C1",
+      "period": "开发区间",
+      "name": "换手率因子（120日，窗口诊断）",
+      "ic_mean": 0.0739349111459331,
+      "ic_nw_t": 2.394459891431792,
+      "rank_ic_mean": 0.09201803786017741,
+      "rank_ic_nw_t": 3.1728419752573123,
+      "q5_minus_q1": 0.004356866959644138,
+      "spread_nw_t": 1.4216361639196702,
+      "days": 365,
+      "decision": "窗口诊断",
+      "reason": "覆盖日更少、开发区间表现强于 20 日，同样不切换。"
+    },
+    {
+      "id": "C5",
+      "family": "换手率水平",
+      "factor": "tol20_total",
+      "role": "口径诊断",
+      "formula": "-mean(turnover_rate[t-19:t])",
+      "params": "总股本口径，20 日",
+      "direction": "同 C1",
+      "period": "开发区间",
+      "name": "总股本换手率因子（口径诊断）",
+      "ic_mean": 0.034214968323846275,
+      "ic_nw_t": 1.1626184044228842,
+      "rank_ic_mean": 0.07275446863684361,
+      "rank_ic_nw_t": 2.8332936832101745,
+      "q5_minus_q1": 0.0006885737398944522,
+      "spread_nw_t": 0.18577754612278252,
+      "days": 465,
+      "decision": "口径诊断",
+      "reason": "总股本口径混入流通比例差异，作为对照保留。"
+    },
+    {
+      "id": "C6",
+      "family": "换手率变化",
+      "factor": "toa20",
+      "role": "变体 1（异常换手）",
+      "formula": "-log(turnover_rate_f[t]/mean(turnover_rate_f[t-19:t]))",
+      "params": "20 日基准",
+      "direction": "换手率突增→预期低收益",
+      "period": "开发区间",
+      "name": "异常换手率（变体）",
+      "ic_mean": -0.014329631443430796,
+      "ic_nw_t": -0.8248839768872128,
+      "rank_ic_mean": -0.009380478564520634,
+      "rank_ic_nw_t": -0.594925543788452,
+      "q5_minus_q1": -0.003083215539008268,
+      "spread_nw_t": -1.615710601296007,
+      "days": 465,
+      "decision": "淘汰（方向相反）",
+      "reason": "开发区间 Rank IC 为负：换手率突增更像短期动量而非过度反应；不改符号。"
+    },
+    {
+      "id": "C7",
+      "family": "换手率条件反转",
+      "factor": "toc5",
+      "role": "变体 2（slide 设计）",
+      "formula": "z(-(C[t]/C[t-5]-1))*(1-pct_rank(mean(turnover_rate_f[t-19:t])))",
+      "params": "换手率 20 日百分位",
+      "direction": "低换手下反转更强",
+      "period": "开发区间",
+      "name": "换手率条件反转（变体，slide 设计）",
+      "ic_mean": -0.0019512270935710197,
+      "ic_nw_t": -0.09452303587052976,
+      "rank_ic_mean": 0.0018312895636524542,
+      "rank_ic_nw_t": 0.08145895441881346,
+      "q5_minus_q1": 0.0009272326714072351,
+      "spread_nw_t": 0.4266120699755715,
+      "days": 465,
+      "decision": "淘汰（无调节效应）",
+      "reason": "slide 设计的直接检验：低换手下反转并未更强，Rank IC 接近 0。"
+    },
+    {
+      "id": "C8",
+      "family": "换手率条件反转",
+      "factor": "toc5_hi",
+      "role": "反例",
+      "formula": "z(-(C[t]/C[t-5]-1))*pct_rank(mean(turnover_rate_f[t-19:t]))",
+      "params": "20 日百分位",
+      "direction": "高换手下反转更强（反向设定）",
+      "period": "开发区间",
+      "name": "高换手条件反转（反例）",
+      "ic_mean": -0.012714464469554779,
+      "ic_nw_t": -0.5100415400367361,
+      "rank_ic_mean": 0.004678992888905615,
+      "rank_ic_nw_t": 0.2032599608721214,
+      "q5_minus_q1": 0.0004697721287922759,
+      "spread_nw_t": 0.1991913747584189,
+      "days": 465,
+      "decision": "反例",
+      "reason": "与 C7 互为反例，高换手条件下反转同样没有改善。"
+    },
+    {
+      "id": "C9",
+      "family": "换手率波动",
+      "factor": "tov20",
+      "role": "机制诊断",
+      "formula": "-std(turnover_rate_f[t-19:t])",
+      "params": "20 日",
+      "direction": "低换手波动→高收益",
+      "period": "开发区间",
+      "name": "换手率波动（诊断）",
+      "ic_mean": 0.043797233957026054,
+      "ic_nw_t": 1.4704452180063814,
+      "rank_ic_mean": 0.08534079621995493,
+      "rank_ic_nw_t": 3.2013835475423176,
+      "q5_minus_q1": 0.0018212200620193336,
+      "spread_nw_t": 0.47795434307671697,
+      "days": 465,
+      "decision": "机制诊断",
+      "reason": "换手率波动与低波动高度重叠，用于解释 C1 的风格来源。"
+    },
+    {
+      "id": "C10",
+      "family": "换手率残差",
+      "factor": "tol20_resid",
+      "role": "增量诊断",
+      "formula": "TOL20 对 log(circ_mv)、20 日波动逐日截面回归的残差",
+      "params": "20 日",
+      "direction": "剔除规模/波动后仍有信息",
+      "period": "开发区间",
+      "name": "换手率残差（增量诊断）",
+      "ic_mean": 0.04254416861739474,
+      "ic_nw_t": 1.7966869309904063,
+      "rank_ic_mean": 0.05428883565669648,
+      "rank_ic_nw_t": 2.6744015532661067,
+      "q5_minus_q1": 0.003498026090987392,
+      "spread_nw_t": 1.353421354924486,
+      "days": 465,
+      "decision": "增量诊断",
+      "reason": "只剔除规模/波动线性暴露，用于判断 C1 是否仍有独立信息。"
+    },
+    {
+      "id": "X1",
+      "family": "合成",
+      "factor": "combo_ab",
+      "role": "合成 C",
+      "formula": "0.5*z(reversal5)+0.5*z(tol20)",
+      "params": "等权",
+      "direction": "两因子信息互补",
+      "period": "开发区间",
+      "name": "基准+新因子等权合成",
+      "ic_mean": 0.029337071000622713,
+      "ic_nw_t": 1.1295946483810806,
+      "rank_ic_mean": 0.05115002981859642,
+      "rank_ic_nw_t": 2.298699941081052,
+      "q5_minus_q1": 0.0007069531533081902,
+      "spread_nw_t": 0.2568225809423815,
+      "days": 465,
+      "decision": "合成方案",
+      "reason": "A/B/C 中的 C；等权前先统一到同一 Z 分数尺度。"
+    }
+  ],
+  "dev_abc": [
+    {
+      "variant": "reversal5",
+      "ic": {
+        "days": 465,
+        "ic_mean": -0.012093777318299874,
+        "ic_std": 0.32579269914594744,
+        "icir": -0.037121081442289004,
+        "ic_nw_t": -0.49404817247224064,
+        "rank_ic_mean": 0.0021623309670692954,
+        "rank_ic_std": 0.3114368155682711,
+        "rank_icir": 0.006943080775866988,
+        "rank_ic_nw_t": 0.09338945647967323,
+        "avg_assets": 20.0
+      },
+      "quintiles": {
+        "q5_minus_q1": -0.0006465996700843355,
+        "spread_nw_t": -0.26824881007624957,
+        "days": 465,
+        "group_returns": {
+          "1": 0.0006999419267212834,
+          "2": -0.0005951301446184656,
+          "3": 0.0016093047269087983,
+          "4": 0.0017125493362723562,
+          "5": 5.3342256636947965e-05
+        }
+      }
+    },
+    {
+      "variant": "tol20",
+      "ic": {
+        "days": 465,
+        "ic_mean": 0.05731013251824016,
+        "ic_std": 0.3403910145158412,
+        "icir": 0.1683655856772713,
+        "ic_nw_t": 1.9770887865341582,
+        "rank_ic_mean": 0.09292118190056115,
+        "rank_ic_std": 0.3041978760101073,
+        "rank_icir": 0.3054629543089701,
+        "rank_ic_nw_t": 3.6086755851935366,
+        "avg_assets": 20.0
+      },
+      "quintiles": {
+        "q5_minus_q1": 0.0031024004955991042,
+        "spread_nw_t": 0.8188560639768387,
+        "days": 465,
+        "group_returns": {
+          "1": 0.00026272172341596135,
+          "2": 0.00011552784358591645,
+          "3": -0.0014459899376130692,
+          "4": 0.0011826262535170459,
+          "5": 0.0033651222190150655
+        }
+      }
+    },
+    {
+      "variant": "combo_ab",
+      "ic": {
+        "days": 465,
+        "ic_mean": 0.029337071000622713,
+        "ic_std": 0.3298592852481746,
+        "icir": 0.08893813911756501,
+        "ic_nw_t": 1.1295946483810806,
+        "rank_ic_mean": 0.05115002981859642,
+        "rank_ic_std": 0.29471481741569056,
+        "rank_icir": 0.17355771340960477,
+        "rank_ic_nw_t": 2.298699941081052,
+        "avg_assets": 20.0
+      },
+      "quintiles": {
+        "q5_minus_q1": 0.0007069531533081902,
+        "spread_nw_t": 0.2568225809423815,
+        "days": 465,
+        "group_returns": {
+          "1": 0.0008965809830401892,
+          "2": -0.0006546203839389302,
+          "3": 0.0007256627619772897,
+          "4": 0.0009088506044939919,
+          "5": 0.0016035341363483796
+        }
+      }
+    }
+  ],
+  "checks": {
+    "data": {
+      "duplicate_keys": 0,
+      "null_turnover_rate_f": 0,
+      "nonpositive_turnover_rate_f": 0,
+      "price_rows": 18900,
+      "turnover_rows": 18900,
+      "turnover_coverage": 1.0,
+      "assets": 20,
+      "dates": 945,
+      "start": "2023-01-03",
+      "end": "2026-11-27",
+      "pass": true
+    },
+    "hand_calculation": [
+      {
+        "asset": "600519.SH",
+        "date": "2024-06-28",
+        "expected": {
+          "reversal5": 0.0024541128484024677,
+          "tol20": -0.6884,
+          "combo_ab": 0.15983629343014477
+        },
+        "actual": {
+          "reversal5": 0.0024541128484024677,
+          "tol20": -0.6884,
+          "combo_ab": 0.15983629343014477
+        },
+        "abs_diff": {
+          "reversal5": 0.0,
+          "tol20": 0.0,
+          "combo_ab": 0.0
+        },
+        "pass": true
+      },
+      {
+        "asset": "000001.SZ",
+        "date": "2024-03-15",
+        "expected": {
+          "reversal5": -0.021194605009633882,
+          "tol20": -2.79416,
+          "combo_ab": -0.4147229086852103
+        },
+        "actual": {
+          "reversal5": -0.021194605009633882,
+          "tol20": -2.7941599999999998,
+          "combo_ab": -0.41472290868521
+        },
+        "abs_diff": {
+          "reversal5": 0.0,
+          "tol20": 4.440892098500626e-16,
+          "combo_ab": 2.7755575615628914e-16
+        },
+        "pass": true
+      }
+    ],
+    "lookahead": {
+      "cutoff": "2024-06-28",
+      "max_abs_diff_by_factor": {
+        "momentum20": 0.0,
+        "reversal5": 0.0,
+        "lowvol20": 0.0,
+        "tol20": 0.0,
+        "tol5": 0.0,
+        "tol60": 0.0,
+        "tol120": 0.0,
+        "tol20_total": 0.0,
+        "toa20": 0.0,
+        "tov20": 0.0,
+        "toc5": 0.0,
+        "toc5_hi": 0.0,
+        "combo_ab": 0.0,
+        "tol20_resid": 7.509548538564559e-13
+      },
+      "rows_compared": 7180,
+      "pass": true
+    },
+    "label": {
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "coverage": {
+      "factors": [
+        {
+          "factor": "reversal5",
+          "valid_rows": 18800,
+          "coverage": 0.9947089947089947,
+          "days_with_5plus": 940,
+          "trading_days": 945,
+          "insufficient_cross_section_days": 0,
+          "zero_variance_days": 0,
+          "first_valid": "2023-01-10"
+        },
+        {
+          "factor": "tol20",
+          "valid_rows": 18520,
+          "coverage": 0.9798941798941799,
+          "days_with_5plus": 926,
+          "trading_days": 945,
+          "insufficient_cross_section_days": 0,
+          "zero_variance_days": 0,
+          "first_valid": "2023-02-06"
+        },
+        {
+          "factor": "tol60",
+          "valid_rows": 17720,
+          "coverage": 0.9375661375661376,
+          "days_with_5plus": 886,
+          "trading_days": 945,
+          "insufficient_cross_section_days": 0,
+          "zero_variance_days": 0,
+          "first_valid": "2023-04-03"
+        },
+        {
+          "factor": "toa20",
+          "valid_rows": 18520,
+          "coverage": 0.9798941798941799,
+          "days_with_5plus": 926,
+          "trading_days": 945,
+          "insufficient_cross_section_days": 0,
+          "zero_variance_days": 0,
+          "first_valid": "2023-02-06"
+        },
+        {
+          "factor": "toc5",
+          "valid_rows": 18520,
+          "coverage": 0.9798941798941799,
+          "days_with_5plus": 926,
+          "trading_days": 945,
+          "insufficient_cross_section_days": 0,
+          "zero_variance_days": 0,
+          "first_valid": "2023-02-06"
+        },
+        {
+          "factor": "combo_ab",
+          "valid_rows": 18520,
+          "coverage": 0.9798941798941799,
+          "days_with_5plus": 926,
+          "trading_days": 945,
+          "insufficient_cross_section_days": 0,
+          "zero_variance_days": 0,
+          "first_valid": "2023-02-06"
+        }
+      ],
+      "pass": true
+    },
+    "combo": {
+      "max_abs_diff": 0.0,
+      "common_sample_max_abs_diff": 0.0,
+      "pass": true
+    },
+    "determinism": {
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "common_sample": {
+      "rows": 18420,
+      "dates": 921,
+      "start": "2023-02-06",
+      "end": "2026-11-20"
+    },
+    "passed": true
+  },
+  "holdout_seen": false,
+  "change_log": []
+}
