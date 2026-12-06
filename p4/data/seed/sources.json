@@ -1,0 +1,254 @@
+[
+  {
+    "id": "tushare",
+    "type": "data",
+    "title": "Tushare Pro 行情与资金数据（index_daily / daily / daily_basic / margin / moneyflow_hsgt / fund_share / index_member_all）",
+    "publisher": "Tushare Pro",
+    "first_public": "2026-12-04 收盘后",
+    "url": "https://tushare.pro",
+    "used_for": "全部指数、个股宽度、行业、估值、两融、北向、ETF 份额的计算底稿"
+  },
+  {
+    "id": "nbs_pmi",
+    "type": "primary",
+    "title": "Purchasing Managers' Index for November 2026（2026年11月中国采购经理指数运行情况）",
+    "publisher": "国家统计局 / 中国物流与采购联合会",
+    "first_public": "2026-12-01 09:30 +08:00",
+    "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html",
+    "used_for": "Q1 宏观证据：制造业 PMI 49.4%（环比+0.1），生产 50.5、新订单 49.4、就业 48.3；非制造业 49.7%；购进价格 49.5、出厂价格 46.3"
+  },
+  {
+    "id": "sse_weekly_1204",
+    "type": "primary",
+    "title": "沪市市场运行情况例行发布（2026年11月30日至2026年12月4日）",
+    "publisher": "上海证券交易所",
+    "first_public": "2026-12-04 18:51 +08:00",
+    "url": "https://fund.eastmoney.com/a/202612043947817150.html",
+    "used_for": "Q1 一手市场数据：上证 3619 点（周+0.34%，PE 16.0）、科创50 1361 点（周+1.10%，PE 96.7）、主板市值 49.9 万亿、沪股通周成交 6569 亿"
+  },
+  {
+    "id": "sse_weekly_1127",
+    "type": "primary",
+    "title": "沪市市场运行情况例行发布（2026年11月23日至2026年11月27日）",
+    "publisher": "上海证券交易所",
+    "first_public": "2026-11-27 18:26 +08:00",
+    "url": "https://finance.sina.com.cn/roll/2026-11-27/doc-inkaeneh5557027.shtml",
+    "used_for": "Q1 一手市场数据：11月23-27日一周指数与成交、发债受理、异常交易监管"
+  },
+  {
+    "id": "nvidia_announcement",
+    "type": "primary",
+    "title": "英伟达公告：黄仁勋辞任总裁、CEO及董事（上海证券报报道公司公告）",
+    "publisher": "英伟达公告 / 上海证券报·中国证券网",
+    "first_public": "2026-11-12 22:00 +08:00",
+    "url": "https://m.cnstock.com/commonDetail/827963",
+    "used_for": "Q1 外部冲击的首次公开时间；11月13日A股AI链承压"
+  },
+  {
+    "id": "state_council_1127",
+    "type": "primary",
+    "title": "国务院常务会议研究持续深化资本市场投融资综合改革工作",
+    "publisher": "新华社 / 中国政府网",
+    "first_public": "2026-11-27 20:15 +08:00",
+    "url": "http://www.gov.cn/zhengce/202611/content_7087485.htm",
+    "used_for": "Q1 政策转折：首提“国家队”稳市、优化中央汇金类平准基金功能；对应11月27日、30日市场反弹"
+  },
+  {
+    "id": "cpi_nov",
+    "type": "secondary",
+    "title": "CPI 超预期，沃勒称12月或需考虑50基点，美元创月新高，纳指承压",
+    "publisher": "福汇市场观点",
+    "first_public": "2026-11-11 08:05 +08:00",
+    "url": "https://www.fh-chn.com/tc/insights/cpi-beat-waller-50bp-hint-gold/",
+    "used_for": "Q1 外部冲击起点：10月CPI环比+0.4%、核心+0.3%，高于预期；美元与美债上行"
+  },
+  {
+    "id": "hsbc_downgrade",
+    "type": "secondary",
+    "title": "汇丰将英伟达评级下调至持有，目标价从365美元砍至170美元",
+    "publisher": "财联社",
+    "first_public": "2026-11-16 12:12 +08:00",
+    "url": "https://www.chinastarmarket.cn/detail/2535131",
+    "used_for": "Q1 外部冲击放大：11月16日A股科技成长放量下跌"
+  },
+  {
+    "id": "jrj_1116",
+    "type": "secondary",
+    "title": "A股下跌的三大利空：指数集体下跌，创业板指跌4.37%",
+    "publisher": "金融界",
+    "first_public": "2026-11-16 15:22 +08:00",
+    "url": "https://m.jrj.com.cn/madapter/stock/2026/11/16152259156868.shtml",
+    "used_for": "Q1 11月16日指数与行业表现"
+  },
+  {
+    "id": "sina_liquidity",
+    "type": "secondary",
+    "title": "流动性冲击：理财遭遇大量赎回，股债相互加强",
+    "publisher": "新浪财经",
+    "first_public": "2026-11-17 08:00 +08:00",
+    "url": "https://finance.sina.com.cn/stock/s/2026-11-17/doc-iniyyvsr7779869.shtml",
+    "used_for": "Q1 内部流动性解释：固收+赎回、债市调整"
+  },
+  {
+    "id": "netease_1120",
+    "type": "secondary",
+    "title": "超5200只个股下跌！创业板指已接近“腰斩”",
+    "publisher": "网易财经",
+    "first_public": "2026-11-20 18:00 +08:00",
+    "url": "https://www.163.com/dy/article/LC6TRF6D0512D03F.html",
+    "used_for": "Q1 11月20日七连跌、5200只个股下跌、银行护盘"
+  },
+  {
+    "id": "korea_selloff",
+    "type": "secondary",
+    "title": "日韩股市重挫！韩国KOSPI指数跌超5%，三星电子和SK海力士跌近7%",
+    "publisher": "金融界",
+    "first_public": "2026-11-25 08:17 +08:00",
+    "url": "https://stock.jrj.com.cn/2026/11/25081759258536.shtml",
+    "used_for": "Q1 外部冲击的亚太传导：KOSPI Sidecar、费半前夜-7.88%"
+  },
+  {
+    "id": "margin_redemption",
+    "type": "secondary",
+    "title": "机构赎回叠加融资平仓，军贸筹码待出清",
+    "publisher": "东方财富第三方渠道",
+    "first_public": "2026-11-26 20:00 +08:00",
+    "url": "http://gubaposthk.eastmoney.com/news,jjdt,1802588005,d.html",
+    "used_for": "Q1 融资余额2.1万亿、单日-200亿、赎回分位数"
+  },
+  {
+    "id": "xinhua_stabilization",
+    "type": "secondary",
+    "title": "首提“国家队”稳市 国务院常务会议释放多重信号",
+    "publisher": "新华财经",
+    "first_public": "2026-11-27 17:05 +08:00",
+    "url": "https://big5.icbc.com.cn/page/1302298105450799104.html",
+    "used_for": "Q1 稳市机制制度化、汇金类平准基金"
+  },
+  {
+    "id": "huachuang_etf",
+    "type": "secondary",
+    "title": "策略周聚焦：资金面的政策底确立（华创证券）",
+    "publisher": "华创证券",
+    "first_public": "2026-11-29 00:00 +08:00",
+    "url": "https://wzq.tenpay.com/mm/news?id=SN20261129212355a4bf0425&zxtype=1&stat_data=Opy97p00sm001",
+    "used_for": "Q1 10月以来宽基ETF累计净流入8296.7亿元"
+  },
+  {
+    "id": "huaxin_1201",
+    "type": "secondary",
+    "title": "华鑫证券研究所所长谭倩：稳市组合加码，A股修复行情启动",
+    "publisher": "人民财讯 / 网易财经",
+    "first_public": "2026-12-01 15:00 +08:00",
+    "url": "https://www.163.com/dy/article/LD352KLL053469RG.html",
+    "used_for": "Q1 政策由临时化转向制度化、12月修复"
+  },
+  {
+    "id": "dongwu_1205",
+    "type": "secondary",
+    "title": "A股11月复盘与12月展望：政策托底下的科技修复与风格分化（东吴证券）",
+    "publisher": "东吴证券",
+    "first_public": "2026-12-05 09:00 +08:00",
+    "url": "https://data.eastmoney.com/report/zw_strategy.jshtml?encodeUrl=OGKX6f+FOe3uciaALW6i6+EZq3kthTFpwpHr5VS2lBg=",
+    "used_for": "Q1 卖方复盘：外部冲击与政策托底交汇下的深V反转"
+  },
+  {
+    "id": "fed_hike_sep",
+    "type": "primary",
+    "title": "美联储三年多来首次加息25个基点，A股如何走？",
+    "publisher": "新华财经",
+    "first_public": "2026-09-17 02:00 +08:00",
+    "url": "https://m.cnfin.com/wx/share?url=//m.cnfin.com/yw-lb//zixun/20260917/4470987_1.html",
+    "used_for": "Q1 第一阶段的外部触发：美联储9月17日加息25bp至3.75%-4.00%，暗示年内还有一次"
+  },
+  {
+    "id": "cfi_0911",
+    "type": "secondary",
+    "title": "放量破位，3900点关口失守",
+    "publisher": "中财网",
+    "first_public": "2026-09-11 15:44 +08:00",
+    "url": "https://future.cfi.cn/p20260911000717.html",
+    "used_for": "Q1 9月11日沪指跌破3900点、创8月底以来新低"
+  },
+  {
+    "id": "stockstar_sep18",
+    "type": "secondary",
+    "title": "全球加息周期对A股的影响",
+    "publisher": "证券之星/和讯信息",
+    "first_public": "2026-09-18 10:30 +08:00",
+    "url": "https://4g.stockstar.com/detail/IG2026091800011725",
+    "used_for": "Q1 加息周期→美元与美债上行→高位科技与有色承压"
+  },
+  {
+    "id": "jiemian_oct13",
+    "type": "secondary",
+    "title": "两融余额创年内新低、科技股杠杆退潮",
+    "publisher": "界面新闻",
+    "first_public": "2026-10-13 19:00 +08:00",
+    "url": "https://finance.eastmoney.com/a/202610133894274431.html",
+    "used_for": "Q1 两融余额低于2.6万亿、两融成交占比8.78%→7.91%"
+  },
+  {
+    "id": "eeo_oct15",
+    "type": "secondary",
+    "title": "超5000只个股下跌 A股险守3700点",
+    "publisher": "经济观察报",
+    "first_public": "2026-10-15 20:25 +08:00",
+    "url": "https://jg-mvvm.eeo.com.cn/-article/info?viewLevel=3&id=ae566a42ca734298b179adb62a36f560&timestamp=1792074545258",
+    "used_for": "Q1 10月15日沪指盘中3674.82点、超5000股下跌、融资盘平仓"
+  },
+  {
+    "id": "catl_q3",
+    "type": "secondary",
+    "title": "“宁王”暴跌、权重集体走弱，A股压力究竟来自哪里？",
+    "publisher": "巨丰投顾/金融界",
+    "first_public": "2026-10-21 12:00 +08:00",
+    "url": "https://school.jfinfo.com/news/4080296",
+    "used_for": "Q1 宁德时代三季报增收不增利、10月21日盘中跌超10%、较5月高点-50%"
+  },
+  {
+    "id": "nbd_oct22",
+    "type": "secondary",
+    "title": "“关键点位”失守！A股再度超预期下跌，如何理解？",
+    "publisher": "每日经济新闻",
+    "first_public": "2026-10-22 15:24 +08:00",
+    "url": "https://baijiahao.baidu.com/s?id=1879733872936301704",
+    "used_for": "Q1 创业板指较6月高点跌超40%、失守2600点"
+  },
+  {
+    "id": "toutiao_oct27",
+    "type": "secondary",
+    "title": "A股又跳水！超4900只个股下跌，机构：内部信心不足是主因",
+    "publisher": "今日头条/广发证券",
+    "first_public": "2026-10-27 15:30 +08:00",
+    "url": "https://www.toutiao.com/article/7701302941311631910/",
+    "used_for": "Q1 10月27日沪指3648点、创业板指-3.41%、超4900股下跌、量能萎缩"
+  },
+  {
+    "id": "xinhua_etf_oct",
+    "type": "secondary",
+    "title": "不惧融资余额持续下降 资金10月借道ETF入市热情高涨",
+    "publisher": "新华财经",
+    "first_public": "2026-10-27 18:00 +08:00",
+    "url": "https://www.cnfin.com/gs-lb/detail/20261027/4486917_1.html",
+    "used_for": "Q1 融资余额下降但占流通市值比例2.63%不变、ETF逆势流入"
+  },
+  {
+    "id": "stockstar_oct05",
+    "type": "secondary",
+    "title": "中外资机构：中美关系回暖 市场风险偏好或渐进修复",
+    "publisher": "证券之星/中国基金报",
+    "first_public": "2026-10-05 10:00 +08:00",
+    "url": "https://wap.stockstar.com/detail/IG2026100500000041",
+    "used_for": "Q1 中美八点共识、延长贸易休战、300亿美元对等降税"
+  },
+  {
+    "id": "p4_assignment",
+    "type": "course",
+    "title": "Project 4 | 我怎样理解股市？（课程任务说明）",
+    "publisher": "CF2026",
+    "first_public": "2026-11-29",
+    "url": "CF2026_Project4.pdf",
+    "used_for": "三问的写作要求与评分关注点"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "week_1123_1127_sse": 0.020571,
+  "week_1123_1127_sse_expected": 0.0206,
+  "week_1123_1127_star": 0.093548,
+  "week_1123_1127_star_expected": 0.0935,
+  "week_matches_pdf_example": true,
+  "breadth_last_date": "2026-12-04",
+  "breadth_n_stocks": 5578,
+  "case_entry_before_sell": true,
+  "case_sell_before_end": true,
+  "case_prices_positive": true,
+  "no_lookahead": true,
+  "passed": true
+}
