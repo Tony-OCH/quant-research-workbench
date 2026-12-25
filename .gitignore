@@ -1,8 +1,13 @@
 .venv/
 __pycache__/
 *.py[cod]
-.streamlit/secrets.toml
-p1/.streamlit/secrets.toml
+# Local credentials and temporary files written while saving Streamlit secrets
+**/.streamlit/secrets.toml
+**/.streamlit/secrets.tmp
+.env
+.env.*
+!.env.example
+
 p1/data/raw/
 p1/data/processed/
 p1/output/
